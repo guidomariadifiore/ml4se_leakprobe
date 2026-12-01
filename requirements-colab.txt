@@ -1,0 +1,13 @@
+# Google Colab GPU dependencies for ML4SE Project 6 (Llama, gpt-oss-20B, Qwen, Mistral, StarCoder)
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.66.0
+datasets>=2.19.0
+huggingface-hub>=0.24.0
+accelerate>=0.34.0
+bitsandbytes>=0.44.0
+kernels>=0.9.0
+transformers>=4.55.0
+pyarrow>=15.0.0

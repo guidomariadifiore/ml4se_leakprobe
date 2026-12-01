@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml4se-leakprobe"
+version = "0.1.0"
+description = "Complexity-Calibrated Black-Box Data Leakage Detection Across Code LLMs (ML4SE DT1052 Project 6)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Guido Maria Di Fiore" },
+    { name = "Lorenzo Di Giandomenico" },
+    { name = "Matteo Patella" },
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+
+[project.optional-dependencies]
+colab = [
+    "torch>=2.4.0",
+    "transformers>=4.55.0",
+    "accelerate>=0.34.0",
+    "bitsandbytes>=0.44.0",
+    "kernels>=0.9.0",
+    "datasets>=2.19.0",
+    "pyarrow>=15.0.0",
+    "huggingface-hub>=0.24.0",
+    "tqdm>=4.66.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "nbformat>=5.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
