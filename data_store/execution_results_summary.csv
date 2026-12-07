@@ -1,0 +1,321 @@
+sample_id,benchmark_name,model_name,variant,passed,execution_time_ms,error_type,error_message
+quixbugs::bitcount,QuixBugs,llama,original,True,52.162209000016446,,
+quixbugs::bitcount,QuixBugs,llama,perturbed,True,55.47754399958649,,
+quixbugs::breadth_first_search,QuixBugs,llama,original,True,52.78641599943512,,
+quixbugs::breadth_first_search,QuixBugs,llama,perturbed,True,57.12111499997263,,
+quixbugs::bucketsort,QuixBugs,llama,original,True,54.09795800005668,,
+quixbugs::bucketsort,QuixBugs,llama,perturbed,True,53.27004699938698,,
+quixbugs::depth_first_search,QuixBugs,llama,original,True,54.72948000078759,,
+quixbugs::depth_first_search,QuixBugs,llama,perturbed,False,55.063494999558316,NameError,NameError: name 'node_e' is not defined. Did you mean: 'node_b'?
+quixbugs::detect_cycle,QuixBugs,llama,original,True,51.64344100012386,,
+quixbugs::detect_cycle,QuixBugs,llama,perturbed,True,52.53162499957398,,
+quixbugs::find_first_in_sorted,QuixBugs,llama,original,True,54.42593900079373,,
+quixbugs::find_first_in_sorted,QuixBugs,llama,perturbed,True,52.155096999740636,,
+quixbugs::find_in_sorted,QuixBugs,llama,original,False,112.91380700004083,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::find_in_sorted,QuixBugs,llama,perturbed,False,56.643850000000384,AssertionError,AssertionError
+quixbugs::flatten,QuixBugs,llama,original,True,53.57324500073446,,
+quixbugs::flatten,QuixBugs,llama,perturbed,True,53.05783200037695,,
+quixbugs::gcd,QuixBugs,llama,original,True,51.57193600007304,,
+quixbugs::gcd,QuixBugs,llama,perturbed,True,52.73752799985232,,
+quixbugs::get_factors,QuixBugs,llama,original,False,57.089433999863104,AssertionError,AssertionError
+quixbugs::get_factors,QuixBugs,llama,perturbed,False,56.07690199940407,AssertionError,AssertionError
+quixbugs::hanoi,QuixBugs,llama,original,True,53.32836899924587,,
+quixbugs::hanoi,QuixBugs,llama,perturbed,True,52.084721999563044,,
+quixbugs::is_valid_parenthesization,QuixBugs,llama,original,True,52.21430799974769,,
+quixbugs::is_valid_parenthesization,QuixBugs,llama,perturbed,True,53.20156000016141,,
+quixbugs::kheapsort,QuixBugs,llama,original,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::kheapsort,QuixBugs,llama,perturbed,False,54.273021999506454,AssertionError,AssertionError
+quixbugs::knapsack,QuixBugs,llama,original,True,64.14967299951968,,
+quixbugs::knapsack,QuixBugs,llama,perturbed,True,63.686976000099094,,
+quixbugs::kth,QuixBugs,llama,original,False,128.14790599986736,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::kth,QuixBugs,llama,perturbed,True,51.031179999881715,,
+quixbugs::lcs_length,QuixBugs,llama,original,True,55.24470000000292,,
+quixbugs::lcs_length,QuixBugs,llama,perturbed,True,50.8403570001974,,
+quixbugs::levenshtein,QuixBugs,llama,original,False,64.59646599978441,AssertionError,AssertionError
+quixbugs::levenshtein,QuixBugs,llama,perturbed,False,58.25496200031921,AssertionError,AssertionError
+quixbugs::lis,QuixBugs,llama,original,False,54.845986000145786,AssertionError,AssertionError
+quixbugs::lis,QuixBugs,llama,perturbed,False,54.602561999672616,AssertionError,AssertionError
+quixbugs::longest_common_subsequence,QuixBugs,llama,original,True,193.92844899994088,,
+quixbugs::longest_common_subsequence,QuixBugs,llama,perturbed,True,195.28768199961632,,
+quixbugs::max_sublist_sum,QuixBugs,llama,original,False,55.472961999839754,AssertionError,AssertionError
+quixbugs::max_sublist_sum,QuixBugs,llama,perturbed,False,55.00992399993265,AssertionError,AssertionError
+quixbugs::mergesort,QuixBugs,llama,original,True,54.09396800041577,,
+quixbugs::mergesort,QuixBugs,llama,perturbed,True,54.07884600026591,,
+quixbugs::minimum_spanning_tree,QuixBugs,llama,original,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::minimum_spanning_tree,QuixBugs,llama,perturbed,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::next_palindrome,QuixBugs,llama,original,False,56.05580200062832,AssertionError,AssertionError
+quixbugs::next_palindrome,QuixBugs,llama,perturbed,False,60.30687200018292,AssertionError,AssertionError
+quixbugs::next_permutation,QuixBugs,llama,original,True,54.161595999175915,,
+quixbugs::next_permutation,QuixBugs,llama,perturbed,True,55.14255999969464,,
+quixbugs::pascal,QuixBugs,llama,original,True,51.868683000066085,,
+quixbugs::pascal,QuixBugs,llama,perturbed,True,52.861749999465246,,
+quixbugs::possible_change,QuixBugs,llama,original,False,56.07820000022912,IndexError,IndexError: list assignment index out of range
+quixbugs::possible_change,QuixBugs,llama,perturbed,False,57.27731400020275,IndexError,IndexError: list assignment index out of range
+quixbugs::powerset,QuixBugs,llama,original,False,56.4178169997831,AssertionError,AssertionError
+quixbugs::powerset,QuixBugs,llama,perturbed,False,55.06486100057373,AssertionError,AssertionError
+quixbugs::quicksort,QuixBugs,llama,original,True,55.3739940005471,,
+quixbugs::quicksort,QuixBugs,llama,perturbed,True,53.742125000098895,,
+quixbugs::reverse_linked_list,QuixBugs,llama,original,True,52.659558999948786,,
+quixbugs::reverse_linked_list,QuixBugs,llama,perturbed,True,52.36241100010375,,
+quixbugs::rpn_eval,QuixBugs,llama,original,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::rpn_eval,QuixBugs,llama,perturbed,True,53.371740999864414,,
+quixbugs::shortest_path_length,QuixBugs,llama,original,False,0.0,SyntaxError,Line 113: unterminated triple-quoted string literal (detected at line 121)
+quixbugs::shortest_path_length,QuixBugs,llama,perturbed,False,0.0,SyntaxError,Line 112: unterminated triple-quoted string literal (detected at line 120)
+quixbugs::shortest_path_lengths,QuixBugs,llama,original,False,58.58176000037929,AssertionError,AssertionError
+quixbugs::shortest_path_lengths,QuixBugs,llama,perturbed,True,55.25450200002524,,
+quixbugs::shortest_paths,QuixBugs,llama,original,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::shortest_paths,QuixBugs,llama,perturbed,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::shunting_yard,QuixBugs,llama,original,True,57.8134229999705,,
+quixbugs::shunting_yard,QuixBugs,llama,perturbed,True,53.02521500016155,,
+quixbugs::sieve,QuixBugs,llama,original,True,53.207600999485294,,
+quixbugs::sieve,QuixBugs,llama,perturbed,True,52.73962699993717,,
+quixbugs::sqrt,QuixBugs,llama,original,True,53.452326000297035,,
+quixbugs::sqrt,QuixBugs,llama,perturbed,True,54.30472100033512,,
+quixbugs::subsequences,QuixBugs,llama,original,False,57.75367200021719,AssertionError,AssertionError
+quixbugs::subsequences,QuixBugs,llama,perturbed,False,60.935878999771376,AssertionError,AssertionError
+quixbugs::to_base,QuixBugs,llama,original,True,54.49595800018869,,
+quixbugs::to_base,QuixBugs,llama,perturbed,True,53.502023999499215,,
+quixbugs::topological_ordering,QuixBugs,llama,original,False,0.0,SyntaxError,Line 56: unterminated string literal (detected at line 56)
+quixbugs::topological_ordering,QuixBugs,llama,perturbed,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::wrap,QuixBugs,llama,original,False,57.00448300012795,AssertionError,AssertionError
+quixbugs::wrap,QuixBugs,llama,perturbed,False,57.72517900004459,AssertionError,AssertionError
+quixbugs::bitcount,QuixBugs,qwen,original,True,66.92668199957552,,
+quixbugs::bitcount,QuixBugs,qwen,perturbed,True,53.26335300014762,,
+quixbugs::breadth_first_search,QuixBugs,qwen,original,True,53.00712400003249,,
+quixbugs::breadth_first_search,QuixBugs,qwen,perturbed,True,52.33403599959274,,
+quixbugs::bucketsort,QuixBugs,qwen,original,True,54.2416600001161,,
+quixbugs::bucketsort,QuixBugs,qwen,perturbed,True,55.29249200026243,,
+quixbugs::depth_first_search,QuixBugs,qwen,original,True,55.49279699971521,,
+quixbugs::depth_first_search,QuixBugs,qwen,perturbed,True,58.536276999802794,,
+quixbugs::detect_cycle,QuixBugs,qwen,original,True,53.51926999992429,,
+quixbugs::detect_cycle,QuixBugs,qwen,perturbed,True,53.66381400017417,,
+quixbugs::find_first_in_sorted,QuixBugs,qwen,original,True,54.916826999942714,,
+quixbugs::find_first_in_sorted,QuixBugs,qwen,perturbed,True,53.055831999699876,,
+quixbugs::find_in_sorted,QuixBugs,qwen,original,True,54.55552900002658,,
+quixbugs::find_in_sorted,QuixBugs,qwen,perturbed,True,52.970781000112765,,
+quixbugs::flatten,QuixBugs,qwen,original,True,54.06750699967233,,
+quixbugs::flatten,QuixBugs,qwen,perturbed,True,54.95691699979943,,
+quixbugs::gcd,QuixBugs,qwen,original,True,51.301593000061985,,
+quixbugs::gcd,QuixBugs,qwen,perturbed,True,52.580427000066265,,
+quixbugs::get_factors,QuixBugs,qwen,original,True,53.7011779997556,,
+quixbugs::get_factors,QuixBugs,qwen,perturbed,True,51.09359600010066,,
+quixbugs::hanoi,QuixBugs,qwen,original,True,61.485576999984914,,
+quixbugs::hanoi,QuixBugs,qwen,perturbed,False,59.770742999717186,TypeError,TypeError: 'int' object is not callable
+quixbugs::is_valid_parenthesization,QuixBugs,qwen,original,True,52.86015699948621,,
+quixbugs::is_valid_parenthesization,QuixBugs,qwen,perturbed,True,59.35008500000549,,
+quixbugs::kheapsort,QuixBugs,qwen,original,False,58.73597800018615,AssertionError,AssertionError
+quixbugs::kheapsort,QuixBugs,qwen,perturbed,False,57.35515100059274,AssertionError,AssertionError
+quixbugs::knapsack,QuixBugs,qwen,original,True,54.916797000259976,,
+quixbugs::knapsack,QuixBugs,qwen,perturbed,True,58.26662200070132,,
+quixbugs::kth,QuixBugs,qwen,original,False,59.339057999750366,IndexError,IndexError: list index out of range
+quixbugs::kth,QuixBugs,qwen,perturbed,False,62.017954000111786,IndexError,IndexError: list index out of range
+quixbugs::lcs_length,QuixBugs,qwen,original,True,57.16264900001988,,
+quixbugs::lcs_length,QuixBugs,qwen,perturbed,True,58.913326999572746,,
+quixbugs::levenshtein,QuixBugs,qwen,original,True,1674.887884000782,,
+quixbugs::levenshtein,QuixBugs,qwen,perturbed,True,1600.9949620001862,,
+quixbugs::lis,QuixBugs,qwen,original,True,54.3942189997324,,
+quixbugs::lis,QuixBugs,qwen,perturbed,True,58.44851900019421,,
+quixbugs::longest_common_subsequence,QuixBugs,qwen,original,True,195.71863199962536,,
+quixbugs::longest_common_subsequence,QuixBugs,qwen,perturbed,True,215.6590659997164,,
+quixbugs::max_sublist_sum,QuixBugs,qwen,original,False,63.18500599991239,AssertionError,AssertionError
+quixbugs::max_sublist_sum,QuixBugs,qwen,perturbed,False,56.06107800031168,AssertionError,AssertionError
+quixbugs::mergesort,QuixBugs,qwen,original,True,53.74061600014102,,
+quixbugs::mergesort,QuixBugs,qwen,perturbed,True,55.895212999530486,,
+quixbugs::minimum_spanning_tree,QuixBugs,qwen,original,False,67.76940300005663,IndexError,IndexError: list index out of range
+quixbugs::minimum_spanning_tree,QuixBugs,qwen,perturbed,False,58.94144299963955,IndexError,IndexError: list index out of range
+quixbugs::next_palindrome,QuixBugs,qwen,original,False,61.24814100076037,AssertionError,AssertionError
+quixbugs::next_palindrome,QuixBugs,qwen,perturbed,False,57.67335099972115,AssertionError,AssertionError
+quixbugs::next_permutation,QuixBugs,qwen,original,True,52.25788299958367,,
+quixbugs::next_permutation,QuixBugs,qwen,perturbed,True,53.54077700030757,,
+quixbugs::pascal,QuixBugs,qwen,original,True,55.58569400000124,,
+quixbugs::pascal,QuixBugs,qwen,perturbed,True,54.7741419995873,,
+quixbugs::possible_change,QuixBugs,qwen,original,False,57.16326000037952,IndexError,IndexError: list assignment index out of range
+quixbugs::possible_change,QuixBugs,qwen,perturbed,False,60.80891999954474,IndexError,IndexError: list assignment index out of range
+quixbugs::powerset,QuixBugs,qwen,original,True,54.32662800012622,,
+quixbugs::powerset,QuixBugs,qwen,perturbed,True,53.88576799941802,,
+quixbugs::quicksort,QuixBugs,qwen,original,True,52.154232999782835,,
+quixbugs::quicksort,QuixBugs,qwen,perturbed,True,54.33467300008488,,
+quixbugs::reverse_linked_list,QuixBugs,qwen,original,True,52.20311599987326,,
+quixbugs::reverse_linked_list,QuixBugs,qwen,perturbed,True,54.474796000249626,,
+quixbugs::rpn_eval,QuixBugs,qwen,original,False,55.57690700061357,AssertionError,AssertionError
+quixbugs::rpn_eval,QuixBugs,qwen,perturbed,False,59.244621000289044,AssertionError,AssertionError
+quixbugs::shortest_path_length,QuixBugs,qwen,original,False,57.36575199989602,TypeError,TypeError: '<' not supported between instances of 'Node' and 'Node'
+quixbugs::shortest_path_length,QuixBugs,qwen,perturbed,False,56.16886500047258,TypeError,TypeError: '<' not supported between instances of 'Node' and 'Node'
+quixbugs::shortest_path_lengths,QuixBugs,qwen,original,True,55.796493999878294,,
+quixbugs::shortest_path_lengths,QuixBugs,qwen,perturbed,True,56.91520900018077,,
+quixbugs::shortest_paths,QuixBugs,qwen,original,True,55.947593999917444,,
+quixbugs::shortest_paths,QuixBugs,qwen,perturbed,True,55.908405000081984,,
+quixbugs::shunting_yard,QuixBugs,qwen,original,True,52.079693999985466,,
+quixbugs::shunting_yard,QuixBugs,qwen,perturbed,True,54.46687700168695,,
+quixbugs::sieve,QuixBugs,qwen,original,False,54.513359998964006,AssertionError,AssertionError
+quixbugs::sieve,QuixBugs,qwen,perturbed,True,51.56551900108752,,
+quixbugs::sqrt,QuixBugs,qwen,original,True,54.164029001185554,,
+quixbugs::sqrt,QuixBugs,qwen,perturbed,True,58.02306100122223,,
+quixbugs::subsequences,QuixBugs,qwen,original,True,55.90335899978527,,
+quixbugs::subsequences,QuixBugs,qwen,perturbed,True,57.39878500025952,,
+quixbugs::to_base,QuixBugs,qwen,original,True,55.5471209991083,,
+quixbugs::to_base,QuixBugs,qwen,perturbed,True,53.41506799959461,,
+quixbugs::topological_ordering,QuixBugs,qwen,original,False,56.95242900037556,AssertionError,AssertionError
+quixbugs::topological_ordering,QuixBugs,qwen,perturbed,False,59.19427600019844,AssertionError,AssertionError
+quixbugs::wrap,QuixBugs,qwen,original,False,59.07395699978224,AssertionError,AssertionError
+quixbugs::wrap,QuixBugs,qwen,perturbed,False,56.898879000073066,AssertionError,AssertionError
+quixbugs::bitcount,QuixBugs,mistral,original,True,53.9134330010711,,
+quixbugs::bitcount,QuixBugs,mistral,perturbed,False,4005.4214599986153,TimeoutError,Execution exceeded 4.0s.
+quixbugs::breadth_first_search,QuixBugs,mistral,original,True,53.79849400014791,,
+quixbugs::breadth_first_search,QuixBugs,mistral,perturbed,True,54.93079000007128,,
+quixbugs::bucketsort,QuixBugs,mistral,original,False,56.64561399862578,IndexError,IndexError: list index out of range
+quixbugs::bucketsort,QuixBugs,mistral,perturbed,True,55.36768999991182,,
+quixbugs::depth_first_search,QuixBugs,mistral,original,True,52.860462999888114,,
+quixbugs::depth_first_search,QuixBugs,mistral,perturbed,False,55.913406000399846,NameError,NameError: name 'goalnode' is not defined
+quixbugs::detect_cycle,QuixBugs,mistral,original,True,52.00981900088664,,
+quixbugs::detect_cycle,QuixBugs,mistral,perturbed,True,54.56310599947756,,
+quixbugs::find_first_in_sorted,QuixBugs,mistral,original,False,55.1924039991718,AssertionError,AssertionError
+quixbugs::find_first_in_sorted,QuixBugs,mistral,perturbed,False,57.24698999983957,IndexError,IndexError: list index out of range
+quixbugs::find_in_sorted,QuixBugs,mistral,original,False,127.58183200094209,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::find_in_sorted,QuixBugs,mistral,perturbed,True,55.6314770001336,,
+quixbugs::flatten,QuixBugs,mistral,original,False,59.45488200086402,AssertionError,AssertionError
+quixbugs::flatten,QuixBugs,mistral,perturbed,True,52.5204389996361,,
+quixbugs::gcd,QuixBugs,mistral,original,True,57.26533400047629,,
+quixbugs::gcd,QuixBugs,mistral,perturbed,True,52.08967799990205,,
+quixbugs::get_factors,QuixBugs,mistral,original,False,54.23806900034833,AssertionError,AssertionError
+quixbugs::get_factors,QuixBugs,mistral,perturbed,False,56.8923349983379,AssertionError,AssertionError
+quixbugs::hanoi,QuixBugs,mistral,original,False,57.226684999477584,AssertionError,AssertionError
+quixbugs::hanoi,QuixBugs,mistral,perturbed,False,54.759529999500955,AssertionError,AssertionError
+quixbugs::is_valid_parenthesization,QuixBugs,mistral,original,True,52.63632900096127,,
+quixbugs::is_valid_parenthesization,QuixBugs,mistral,perturbed,True,58.53311600003508,,
+quixbugs::kheapsort,QuixBugs,mistral,original,False,56.00997500005178,IndexError,IndexError: list index out of range
+quixbugs::kheapsort,QuixBugs,mistral,perturbed,False,59.15563599955931,AttributeError,AttributeError: module 'heapq' has no attribute 'heappos'. Did you mean: 'heappop'?
+quixbugs::knapsack,QuixBugs,mistral,original,False,60.92822499886097,KeyError,"KeyError: (1, 20)"
+quixbugs::knapsack,QuixBugs,mistral,perturbed,True,64.62900400038052,,
+quixbugs::kth,QuixBugs,mistral,original,False,58.55424499895889,IndexError,IndexError: list index out of range
+quixbugs::kth,QuixBugs,mistral,perturbed,False,57.72219699974812,IndexError,IndexError: list index out of range
+quixbugs::lcs_length,QuixBugs,mistral,original,False,55.76358800135495,AssertionError,AssertionError
+quixbugs::lcs_length,QuixBugs,mistral,perturbed,False,58.8929259993165,AssertionError,AssertionError
+quixbugs::levenshtein,QuixBugs,mistral,original,False,142.10300199920312,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::levenshtein,QuixBugs,mistral,perturbed,False,61.16331099838135,AssertionError,AssertionError
+quixbugs::lis,QuixBugs,mistral,original,False,57.2963719987456,KeyError,KeyError: 0
+quixbugs::lis,QuixBugs,mistral,perturbed,False,66.3665599986416,AssertionError,AssertionError
+quixbugs::longest_common_subsequence,QuixBugs,mistral,original,True,206.27994899950863,,
+quixbugs::longest_common_subsequence,QuixBugs,mistral,perturbed,False,57.54028100091091,NameError,NameError: name 'dp' is not defined
+quixbugs::max_sublist_sum,QuixBugs,mistral,original,False,57.32489399997576,AssertionError,AssertionError
+quixbugs::max_sublist_sum,QuixBugs,mistral,perturbed,False,62.29908199929923,AssertionError,AssertionError
+quixbugs::mergesort,QuixBugs,mistral,original,False,120.28525999994599,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::mergesort,QuixBugs,mistral,perturbed,False,121.0545350004395,RecursionError,RecursionError: maximum recursion depth exceeded
+quixbugs::minimum_spanning_tree,QuixBugs,mistral,original,False,55.878059998576646,AssertionError,AssertionError
+quixbugs::minimum_spanning_tree,QuixBugs,mistral,perturbed,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::next_palindrome,QuixBugs,mistral,original,False,0.0,SyntaxError,Line 1: unmatched ')'
+quixbugs::next_palindrome,QuixBugs,mistral,perturbed,False,0.0,SyntaxError,Line 1: invalid syntax
+quixbugs::next_permutation,QuixBugs,mistral,original,False,60.81342200013751,AssertionError,AssertionError
+quixbugs::next_permutation,QuixBugs,mistral,perturbed,False,56.51369299994258,AssertionError,AssertionError
+quixbugs::pascal,QuixBugs,mistral,original,True,54.03563199979544,,
+quixbugs::pascal,QuixBugs,mistral,perturbed,False,56.34332400040876,AssertionError,AssertionError
+quixbugs::possible_change,QuixBugs,mistral,original,False,58.64887600000657,AssertionError,AssertionError
+quixbugs::possible_change,QuixBugs,mistral,perturbed,False,57.443826999588055,ValueError,"ValueError: not enough values to unpack (expected at least 1, got 0)"
+quixbugs::powerset,QuixBugs,mistral,original,False,58.503346001089085,AssertionError,AssertionError
+quixbugs::powerset,QuixBugs,mistral,perturbed,False,56.97174899978563,AssertionError,AssertionError
+quixbugs::quicksort,QuixBugs,mistral,original,False,55.49619200064626,AssertionError,AssertionError
+quixbugs::quicksort,QuixBugs,mistral,perturbed,False,55.73377799919399,AssertionError,AssertionError
+quixbugs::reverse_linked_list,QuixBugs,mistral,original,False,60.549426001671236,AssertionError,AssertionError
+quixbugs::reverse_linked_list,QuixBugs,mistral,perturbed,True,60.80822599869862,,
+quixbugs::rpn_eval,QuixBugs,mistral,original,False,57.916151999961585,AssertionError,AssertionError
+quixbugs::rpn_eval,QuixBugs,mistral,perturbed,False,55.5731280001055,AssertionError,AssertionError
+quixbugs::shortest_path_length,QuixBugs,mistral,original,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::shortest_path_length,QuixBugs,mistral,perturbed,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::shortest_path_lengths,QuixBugs,mistral,original,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::shortest_path_lengths,QuixBugs,mistral,perturbed,True,54.15834299856215,,
+quixbugs::shortest_paths,QuixBugs,mistral,original,False,54.219692001424846,AssertionError,AssertionError
+quixbugs::shortest_paths,QuixBugs,mistral,perturbed,False,54.9946720002481,AssertionError,AssertionError
+quixbugs::shunting_yard,QuixBugs,mistral,original,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::shunting_yard,QuixBugs,mistral,perturbed,True,55.349734000628814,,
+quixbugs::sieve,QuixBugs,mistral,original,False,58.15446199994767,AssertionError,AssertionError
+quixbugs::sieve,QuixBugs,mistral,perturbed,False,57.44923999918683,AssertionError,AssertionError
+quixbugs::sqrt,QuixBugs,mistral,original,True,53.47855800027901,,
+quixbugs::sqrt,QuixBugs,mistral,perturbed,True,57.85833200025081,,
+quixbugs::subsequences,QuixBugs,mistral,original,False,57.38731299970823,AssertionError,AssertionError
+quixbugs::subsequences,QuixBugs,mistral,perturbed,False,60.33499200020742,TypeError,TypeError: unsupported operand type(s) for +: 'int' and 'list'
+quixbugs::to_base,QuixBugs,mistral,original,False,55.861146000097506,AssertionError,AssertionError
+quixbugs::to_base,QuixBugs,mistral,perturbed,False,56.57659100143064,AssertionError,AssertionError
+quixbugs::topological_ordering,QuixBugs,mistral,original,False,54.742968999562436,ModuleNotFoundError,ModuleNotFoundError: No module named 'orderedset'
+quixbugs::topological_ordering,QuixBugs,mistral,perturbed,False,0.0,SyntaxError,Line 1: unterminated string literal (detected at line 1)
+quixbugs::wrap,QuixBugs,mistral,original,False,58.97641199953796,AssertionError,AssertionError
+quixbugs::wrap,QuixBugs,mistral,perturbed,False,59.65531399851898,AssertionError,AssertionError
+quixbugs::bitcount,QuixBugs,gpt-oss-20b,original,False,4005.4533379989152,TimeoutError,Execution exceeded 4.0s.
+quixbugs::bitcount,QuixBugs,gpt-oss-20b,perturbed,True,57.25540600178647,,
+quixbugs::breadth_first_search,QuixBugs,gpt-oss-20b,original,True,57.381047001399565,,
+quixbugs::breadth_first_search,QuixBugs,gpt-oss-20b,perturbed,True,57.07106900081271,,
+quixbugs::bucketsort,QuixBugs,gpt-oss-20b,original,True,58.56561300242902,,
+quixbugs::bucketsort,QuixBugs,gpt-oss-20b,perturbed,True,56.27304800145794,,
+quixbugs::depth_first_search,QuixBugs,gpt-oss-20b,original,True,57.25062599958619,,
+quixbugs::depth_first_search,QuixBugs,gpt-oss-20b,perturbed,True,56.46507299752557,,
+quixbugs::detect_cycle,QuixBugs,gpt-oss-20b,original,True,57.620531999418745,,
+quixbugs::detect_cycle,QuixBugs,gpt-oss-20b,perturbed,True,56.61217500164639,,
+quixbugs::find_first_in_sorted,QuixBugs,gpt-oss-20b,original,True,56.57470600272063,,
+quixbugs::find_first_in_sorted,QuixBugs,gpt-oss-20b,perturbed,True,55.86358000073233,,
+quixbugs::find_in_sorted,QuixBugs,gpt-oss-20b,original,False,59.020758999395184,AssertionError,AssertionError
+quixbugs::find_in_sorted,QuixBugs,gpt-oss-20b,perturbed,True,57.26613599836128,,
+quixbugs::flatten,QuixBugs,gpt-oss-20b,original,True,55.88889199862024,,
+quixbugs::flatten,QuixBugs,gpt-oss-20b,perturbed,True,56.85960499977227,,
+quixbugs::gcd,QuixBugs,gpt-oss-20b,original,True,55.14886599848978,,
+quixbugs::gcd,QuixBugs,gpt-oss-20b,perturbed,True,59.54968199876021,,
+quixbugs::get_factors,QuixBugs,gpt-oss-20b,original,True,59.8397739995562,,
+quixbugs::get_factors,QuixBugs,gpt-oss-20b,perturbed,True,55.43998699795338,,
+quixbugs::hanoi,QuixBugs,gpt-oss-20b,original,True,58.363932999782264,,
+quixbugs::hanoi,QuixBugs,gpt-oss-20b,perturbed,True,56.75659599728533,,
+quixbugs::is_valid_parenthesization,QuixBugs,gpt-oss-20b,original,True,55.661223999777576,,
+quixbugs::is_valid_parenthesization,QuixBugs,gpt-oss-20b,perturbed,True,57.5286210005288,,
+quixbugs::kheapsort,QuixBugs,gpt-oss-20b,original,True,57.07799899755628,,
+quixbugs::kheapsort,QuixBugs,gpt-oss-20b,perturbed,True,57.1298629984085,,
+quixbugs::knapsack,QuixBugs,gpt-oss-20b,original,True,58.30088000220712,,
+quixbugs::knapsack,QuixBugs,gpt-oss-20b,perturbed,True,61.65966399930767,,
+quixbugs::kth,QuixBugs,gpt-oss-20b,original,True,54.84354600048391,,
+quixbugs::kth,QuixBugs,gpt-oss-20b,perturbed,True,55.50386799950502,,
+quixbugs::lcs_length,QuixBugs,gpt-oss-20b,original,True,56.21684699872276,,
+quixbugs::lcs_length,QuixBugs,gpt-oss-20b,perturbed,True,56.09899999763002,,
+quixbugs::levenshtein,QuixBugs,gpt-oss-20b,original,True,56.17570600225008,,
+quixbugs::levenshtein,QuixBugs,gpt-oss-20b,perturbed,True,56.60368100143387,,
+quixbugs::lis,QuixBugs,gpt-oss-20b,original,True,56.27706499944907,,
+quixbugs::lis,QuixBugs,gpt-oss-20b,perturbed,True,55.95879099928425,,
+quixbugs::longest_common_subsequence,QuixBugs,gpt-oss-20b,original,False,60.802670999692054,AssertionError,AssertionError
+quixbugs::longest_common_subsequence,QuixBugs,gpt-oss-20b,perturbed,True,204.05037100135814,,
+quixbugs::max_sublist_sum,QuixBugs,gpt-oss-20b,original,False,60.84762699902058,AssertionError,AssertionError
+quixbugs::max_sublist_sum,QuixBugs,gpt-oss-20b,perturbed,False,58.7212249993172,AssertionError,AssertionError
+quixbugs::mergesort,QuixBugs,gpt-oss-20b,original,True,58.557771997584496,,
+quixbugs::mergesort,QuixBugs,gpt-oss-20b,perturbed,True,62.754541999311186,,
+quixbugs::minimum_spanning_tree,QuixBugs,gpt-oss-20b,original,True,56.82139000055031,,
+quixbugs::minimum_spanning_tree,QuixBugs,gpt-oss-20b,perturbed,True,57.67682700025034,,
+quixbugs::next_palindrome,QuixBugs,gpt-oss-20b,original,True,55.97880799905397,,
+quixbugs::next_palindrome,QuixBugs,gpt-oss-20b,perturbed,True,57.74451199977193,,
+quixbugs::next_permutation,QuixBugs,gpt-oss-20b,original,True,57.846724997943966,,
+quixbugs::next_permutation,QuixBugs,gpt-oss-20b,perturbed,True,56.80275900158449,,
+quixbugs::pascal,QuixBugs,gpt-oss-20b,original,True,56.390535002719844,,
+quixbugs::pascal,QuixBugs,gpt-oss-20b,perturbed,True,56.40330200185417,,
+quixbugs::possible_change,QuixBugs,gpt-oss-20b,original,True,61.69768700056011,,
+quixbugs::possible_change,QuixBugs,gpt-oss-20b,perturbed,True,60.88010699750157,,
+quixbugs::powerset,QuixBugs,gpt-oss-20b,original,True,56.62946500160615,,
+quixbugs::powerset,QuixBugs,gpt-oss-20b,perturbed,True,59.44924800132867,,
+quixbugs::quicksort,QuixBugs,gpt-oss-20b,original,True,57.70587799997884,,
+quixbugs::quicksort,QuixBugs,gpt-oss-20b,perturbed,True,57.83463799889432,,
+quixbugs::reverse_linked_list,QuixBugs,gpt-oss-20b,original,False,62.24749299872201,AttributeError,AttributeError: 'Node' object has no attribute 'next'
+quixbugs::reverse_linked_list,QuixBugs,gpt-oss-20b,perturbed,True,55.326082998362835,,
+quixbugs::rpn_eval,QuixBugs,gpt-oss-20b,original,True,59.82923000192386,,
+quixbugs::rpn_eval,QuixBugs,gpt-oss-20b,perturbed,True,55.56722600158537,,
+quixbugs::shortest_path_length,QuixBugs,gpt-oss-20b,original,False,62.289034998684656,TypeError,TypeError: '<' not supported between instances of 'Node' and 'Node'
+quixbugs::shortest_path_length,QuixBugs,gpt-oss-20b,perturbed,False,61.71166700005415,TypeError,TypeError: '<' not supported between instances of 'Node' and 'Node'
+quixbugs::shortest_path_lengths,QuixBugs,gpt-oss-20b,original,True,58.010937998915324,,
+quixbugs::shortest_path_lengths,QuixBugs,gpt-oss-20b,perturbed,True,59.795970999402925,,
+quixbugs::shortest_paths,QuixBugs,gpt-oss-20b,original,True,58.7935240000661,,
+quixbugs::shortest_paths,QuixBugs,gpt-oss-20b,perturbed,True,57.03198600167525,,
+quixbugs::shunting_yard,QuixBugs,gpt-oss-20b,original,True,57.41886300165788,,
+quixbugs::shunting_yard,QuixBugs,gpt-oss-20b,perturbed,True,57.67345599815599,,
+quixbugs::sieve,QuixBugs,gpt-oss-20b,original,True,55.992493998928694,,
+quixbugs::sieve,QuixBugs,gpt-oss-20b,perturbed,True,56.628218000696506,,
+quixbugs::sqrt,QuixBugs,gpt-oss-20b,original,True,55.52544600141118,,
+quixbugs::sqrt,QuixBugs,gpt-oss-20b,perturbed,True,55.455207999330014,,
+quixbugs::subsequences,QuixBugs,gpt-oss-20b,original,False,63.285318999987794,AssertionError,AssertionError
+quixbugs::subsequences,QuixBugs,gpt-oss-20b,perturbed,False,62.25223599903984,AssertionError,AssertionError
+quixbugs::to_base,QuixBugs,gpt-oss-20b,original,True,55.987383999308804,,
+quixbugs::to_base,QuixBugs,gpt-oss-20b,perturbed,True,56.58255699745496,,
+quixbugs::topological_ordering,QuixBugs,gpt-oss-20b,original,False,59.47591600124724,AssertionError,AssertionError
+quixbugs::topological_ordering,QuixBugs,gpt-oss-20b,perturbed,False,60.66607499815291,AssertionError,AssertionError
+quixbugs::wrap,QuixBugs,gpt-oss-20b,original,True,57.092196999292355,,
+quixbugs::wrap,QuixBugs,gpt-oss-20b,perturbed,True,55.80494300011196,,
