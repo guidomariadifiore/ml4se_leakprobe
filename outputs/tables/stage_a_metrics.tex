@@ -1,0 +1,15 @@
+\begin{tabular}{lcccccc}
+\toprule
+Probe & AUROC $\uparrow$ & FPR@95 $\downarrow$ & Best F1 $\uparrow$ & Cliff's $\delta$ & $p$-value & $\rho_s(\Psi)$ \\
+\midrule
+Perplexity (PPL) & 0.719 & 0.823 & 0.709 & +0.439 & 7.70e-25 & +0.396 \\
+Min-K\% Prob (K=20\%) & 0.679 & 0.842 & 0.695 & +0.358 & 4.55e-17 & +0.409 \\
+Min-K\%++ (K=20\%) & 0.652 & 0.831 & 0.693 & +0.305 & 8.81e-13 & +0.366 \\
+Zlib-Normalized Likelihood & 0.534 & 0.834 & 0.684 & +0.069 & 1.07e-01 & +0.541 \\
+AST-Delta-MinK++ (Ours) & 0.530 & 0.913 & 0.672 & +0.061 & 1.54e-01 & +0.248 \\
+Prefix Completion Recall & 0.500 & 0.950 & 0.667 & +0.000 & 1.00e+00 & +0.000 \\
+AST Log-Likelihood Ratio & 0.461 & 0.910 & 0.667 & -0.077 & 7.01e-02 & -0.028 \\
+AST-Delta-MinK (Ours) & 0.450 & 0.960 & 0.667 & -0.101 & 1.80e-02 & -0.022 \\
+CoDeC Context Disruption & 0.378 & 0.913 & 0.671 & -0.243 & 1.14e-08 & +0.176 \\
+\bottomrule
+\end{tabular}
