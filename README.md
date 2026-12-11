@@ -3,6 +3,7 @@
 **Course:** Machine Learning for Software Engineering (DT1052) — Academic Year 2026–2027  
 **Institution:** University of L'Aquila (Dr. Phuong Nguyen)  
 **Assigned Topic:** **Project 6 — Data leakage in LLMs for software engineering tasks**  
+**Technical Report / Paper:** [`LeakProbe__ml4se_leakprobe.pdf`](report/LeakProbe__ml4se_leakprobe.pdf) *(LaTeX source in [`report/main.tex`](report/main.tex))*  
 **Working Group:**
 
 - **Guido Maria Di Fiore** — Domain Model, Dual Persistence Architecture (`memory` & `file`), Benchmark Ingestion, Notebook `01`
@@ -75,7 +76,12 @@ Project/ml4se-leakprobe/
 │   ├── 02_starcoder_whitebox_calibration.ipynb
 │   ├── 03_multi_llm_colab_leakage_audit.ipynb
 │   └── 04_statistical_analysis_and_visualizations.ipynb
-└── tests/                            # Full CPU-runnable pytest suite verifying Section 2 parity & edge cases
+├── report/
+│   ├── LeakProbe__ml4se_leakprobe.pdf # Compiled IEEEtran technical report / paper
+│   ├── main.tex                       # LaTeX source
+│   ├── references.bib                 # Verified BibTeX bibliography
+│   └── figures/                       # Embedded 300-DPI figures (fig1–fig5)
+└── tests/                             # Full CPU-runnable pytest suite verifying Section 2 parity & edge cases
 ```
 
 ### One-Line Persistence Switching Example
