@@ -4,6 +4,7 @@ Tests for Statistical Evaluator, Subprocess Sandbox, Visualizations & Multi-Mode
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -26,6 +27,7 @@ from leakprobe.visualization.plots import (
     plot_lessleak_topk_accuracy,
     plot_multi_model_audit_summary,
     plot_roc_curves,
+    plot_stage_b_probe_comparison,
 )
 
 
@@ -69,6 +71,15 @@ def test_roc_tie_handling_and_statistical_tests() -> None:
     assert p_val < 0.05
     assert np.isclose(delta, 1.0)
     assert mag == "large"
+
+    # Constant all-zero / all-tied scores (e.g., skipped probe) must never return NaN
+    p_const, d_const, mag_const = compute_mann_whitney_and_cliffs_delta(
+        [0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+    )
+    assert np.isfinite(p_const) and p_const == 1.0
+    assert d_const == 0.0
+    assert mag_const == "negligible"
 
 
 def test_subprocess_sandbox_catches_infinite_loops_and_body_completions() -> None:
@@ -163,19 +174,40 @@ def test_ast_delta_mink_beats_vanilla_perplexity_and_renders_all_plots(tmp_path:
     pass_drops = orch.analytics.summarize_pass_at_1_inflation(benchmark_name="QuixBugs")
     assert len(pass_drops) == 4
 
-    # Verify all 4 visualizations write valid PNGs cleanly
+    # Verify all 5 visualizations write valid PNGs cleanly
     p1 = tmp_path / "roc.png"
     p2 = tmp_path / "topk.png"
     p3 = tmp_path / "complexity.png"
     p4 = tmp_path / "multimodel.png"
+    p5 = tmp_path / "stage_b_compare.png"
+    p5_empty = tmp_path / "stage_b_compare_empty.png"
     fig1 = plot_roc_curves(summary.detection_metrics[:6], save_path=p1)
     fig2 = plot_lessleak_topk_accuracy(summary.detection_metrics[:6], save_path=p2)
     fig3 = plot_complexity_confounder_diagnostics(summary.probe_scores, save_path=p3)
     fig4 = plot_multi_model_audit_summary(exposures, pass_drops=pass_drops, save_path=p4)
+    # Right-panel Pass@1 model order must align with left-panel exposures order
+    left_models = [t.get_text() for t in fig4.axes[0].get_xticklabels()]
+    right_models = [t.get_text().splitlines()[0] for t in fig4.axes[1].get_xticklabels()]
+    assert right_models == left_models
+    fig5 = plot_stage_b_probe_comparison(
+        {"perplexity": exposures, "ast_delta_min_k": exposures},
+        save_path=p5,
+    )
+    assert "QuixBugs vs. BigCodeBench-Hard" in fig5.axes[0].get_ylabel()
+    custom_exposures = [
+        replace(e, leaked_benchmark="HumanEval", clean_benchmark="SWE-bench-Live")
+        for e in exposures
+    ]
+    fig5_custom = plot_stage_b_probe_comparison({"ast_delta_min_k": custom_exposures})
+    assert "HumanEval vs. SWE-bench-Live" in fig5_custom.axes[0].get_ylabel()
+    fig5_empty = plot_stage_b_probe_comparison({}, save_path=p5_empty)
     plt.close(fig1)
     plt.close(fig2)
     plt.close(fig3)
     plt.close(fig4)
+    plt.close(fig5)
+    plt.close(fig5_custom)
+    plt.close(fig5_empty)
 
-    for png in (p1, p2, p3, p4):
+    for png in (p1, p2, p3, p4, p5, p5_empty):
         assert png.exists() and png.stat().st_size > 5_000

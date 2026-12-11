@@ -274,8 +274,11 @@ def compute_mann_whitney_and_cliffs_delta(
     if x.size == 0 or y.size == 0:
         return 1.0, 0.0, "negligible"
 
+    if np.all(x == x[0]) and np.all(y == y[0]) and x[0] == y[0]:
+        return 1.0, 0.0, "negligible"
+
     res = stats.mannwhitneyu(x, y, alternative="two-sided")
-    p_val = float(res.pvalue)
+    p_val = float(res.pvalue) if np.isfinite(res.pvalue) else 1.0
 
     # Vectorized pairwise dominance comparison: delta = P(X > Y) - P(X < Y)
     diff = x[:, None] - y[None, :]

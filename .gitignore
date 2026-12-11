@@ -9,6 +9,5 @@ build/
 .ruff_cache/
 .ipynb_checkpoints/
 artifacts/
-outputs/
 *.gguf
 .env
