@@ -2,6 +2,8 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{flafter}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -37,23 +39,22 @@
     xrightmargin=3pt
 }
 
-\title{LeakProbe (\texttt{ml4se-leakprobe}): Complexity-Calibrated Black-Box Data Leakage Detection Across Code Large Language Models}
+\title{LeakProbe: Complexity-Calibrated Black-Box Data Leakage Detection Across Code Large Language Models}
 
+% NOTE: Add faculty co-author (e.g., Dr. Phuong Nguyen, DISIM, University of L'Aquila)
+% in a fourth \and \IEEEauthorblockN{...} block prior to submission.
 \author{
 \IEEEauthorblockN{Guido Maria Di Fiore}
 \IEEEauthorblockA{\textit{DISIM, University of L'Aquila}\\
-L'Aquila, Italy\\
-\texttt{guidomariadifiore}}
+L'Aquila, Italy}
 \and
 \IEEEauthorblockN{Lorenzo Di Giandomenico}
 \IEEEauthorblockA{\textit{DISIM, University of L'Aquila}\\
-L'Aquila, Italy\\
-\texttt{lorenzodigiand}}
+L'Aquila, Italy}
 \and
 \IEEEauthorblockN{Matteo Patella}
 \IEEEauthorblockA{\textit{DISIM, University of L'Aquila}\\
-L'Aquila, Italy\\
-\texttt{mattpat48}}
+L'Aquila, Italy}
 }
 
 \begin{document}
@@ -61,7 +62,7 @@ L'Aquila, Italy\\
 \maketitle
 
 \begin{abstract}
-When prompted on Software Engineering (SE) tasks, open-weight and commercial Large Language Models (LLMs) can reveal confidential information about their undisclosed training corpora through anomalous token-probability confidence and verbatim completion recall. Building on \emph{LessLeak-Bench} (Zhou et al., 2025), we design, implement, and empirically evaluate \textbf{LeakProbe} (\texttt{ml4se-leakprobe} v0.1.0), a modular, Google Colab-ready Python framework developed for the Master course \emph{Machine Learning for Software Engineering (DT1052)} at the University of L'Aquila (Project~6). To satisfy the course's strict architectural decoupling requirement, LeakProbe manages all domain entities behind an abstract \texttt{LeakageRepository} interface with interchangeable \texttt{InMemoryLeakageRepository} (RAM) and \texttt{FileSystemLeakageRepository} (atomic JSONL + CSV) backends, allowing one-line persistence switching with zero business-logic changes. Scientifically, we introduce \textbf{AST-Delta-MinK}, a complexity-calibrated contrastive probe that pairs each snippet $x$ with a semantics- and McCabe-complexity-preserving sub-token perturbed twin $\tilde{x}$ ($\Psi(x) \equiv \Psi(\tilde{x})$ across 814/814 audited pairs). We conduct a two-stage GPU evaluation on Google Colab: \textbf{Stage~A} white-box calibration with \texttt{StarCoder-7B} on 734 deduplicated Python samples from \texttt{AutoDetectLeak-Bench}, and \textbf{Stage~B} black-box auditing of all four mandatory Project~6 model families---\texttt{Llama-3.1-8B-Instruct}, \texttt{openai/gpt-oss-20b} (natively in MXFP4 using 13.77\,GB VRAM), \texttt{Qwen2.5-Coder-7B-Instruct}, and \texttt{Mistral-7B-Instruct-v0.3}---contrasting 100\%-leaked \texttt{QuixBugs} ($n=40$, $\bar{\Psi}=4.30$) against complexity-matched, 0\%-leaked \texttt{BigCodeBench-Hard} ($n=40$, $\bar{\Psi}=4.20$). In Stage~A, we prove empirically that \texttt{AST-Delta-MinK} eliminates McCabe complexity confounding ($\rho_s = -0.022, p=0.559$) whereas vanilla Perplexity ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), \texttt{Min-K\%} ($\rho_s = +0.409$), and \texttt{Zlib} ($\rho_s = +0.541$) remain strongly confounded by complexity shifts. In Stage~B, once the complexity shortcut is removed, vanilla Perplexity and \texttt{Min-K\%} fail to achieve statistical significance ($p>0.05$) on 3 of 4 Project~6 models (\texttt{Llama}, \texttt{Qwen}, \texttt{Mistral}), whereas \texttt{AST-Delta-MinK} detects statistically significant exposure across \emph{all four} models (AUROC 0.650--0.752, all $p \le 0.021$), complemented by output-distribution \texttt{CDD} (AUROC 0.770--0.799, large effects across all four models). Finally, subprocess-isolated \texttt{Pass@1} evaluation on \texttt{QuixBugs} (320 executions; paired exact McNemar $p \ge 0.125$ on all models) shows that sub-token identifier familiarity does not induce brittle repair collapse on short classic algorithms.
+Large Language Models (LLMs) are widely used to write and repair software, yet evaluating their true coding ability is difficult when test benchmarks accidentally appear in their training data. This issue, known as benchmark data leakage, allows models to achieve high scores through memorization rather than genuine reasoning, while also exposing traces of undisclosed training corpora when prompted. Building on LessLeak-Bench (Zhou et al., 2025), we design and evaluate \textbf{LeakProbe}, a modular, Google Colab-ready Python framework for auditing data leakage in code LLMs. To support both fast offline testing and crash-safe long GPU experiments, LeakProbe decouples all domain logic from storage through an abstract repository interface that switches between in-memory dictionaries and atomic JSONL/CSV files in a single line of configuration. On the methodological side, we introduce \textbf{AST-Delta-MinK}, a black-box leakage detector that neutralizes code-complexity bias. For each code snippet $x$, LeakProbe builds a semantically equivalent twin $\tilde{x}$ by renaming roughly 25\% of local variable sub-tokens while keeping McCabe cyclomatic complexity strictly identical ($\Psi(x) \equiv \Psi(\tilde{x})$ across 814 of 814 audited pairs). Comparing model confidence on $x$ versus $\tilde{x}$ cancels out how difficult the program is and isolates familiarity with memorized identifiers. We evaluate LeakProbe in two stages on GPU. In \textbf{Stage~A} (white-box calibration with StarCoder-7B on 734 deduplicated Python samples from AutoDetectLeak-Bench), AST-Delta-MinK removes complexity bias completely ($\rho_s = -0.022, p = 0.559$), whereas standard Perplexity ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), Min-K\% ($\rho_s = +0.409$), and Zlib ($\rho_s = +0.541$) remain strongly tied to program complexity. In \textbf{Stage~B} (black-box auditing across Llama-3.1-8B-Instruct, openai/gpt-oss-20b running natively in MXFP4 using 13.77\,GB VRAM, Qwen2.5-Coder-7B-Instruct, and Mistral-7B-Instruct-v0.3), we contrast 100\%-leaked QuixBugs ($n=40, \bar{\Psi}=4.30$) against complexity-matched, 0\%-leaked BigCodeBench-Hard ($n=40, \bar{\Psi}=4.20$). Once complexity differences are removed, vanilla Perplexity and Min-K\% lose statistical significance ($p > 0.05$) on three of the four models (Llama, Qwen, and Mistral). By contrast, AST-Delta-MinK identifies statistically significant exposure across \emph{all four} models (AUROC 0.650--0.752, all $p \le 0.021$), complemented by output-peakedness CDD (AUROC 0.770--0.799, large effects on every model). Finally, sandboxed \texttt{Pass@1} testing on QuixBugs (320 executions; paired exact McNemar $p \ge 0.125$) confirms that variable-name familiarity does not cause brittle repair failure on short classic algorithms.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -71,48 +72,64 @@ Data Leakage, Software Engineering Benchmarks, Large Language Models, Black-Box 
 \section{Introduction}
 \label{sec:intro}
 
-Large Language Models (LLMs) trained on massive web and source-code scrapes have transformed automated Software Engineering (SE) tasks including code generation, program repair, and repository-level issue resolution~\cite{zhou2025lessleak,yang2026contamination}. However, when prompted on standard SE benchmarks, LLMs can inadvertently disclose confidential information about their undisclosed pre-training or post-training corpora---a phenomenon known as \emph{benchmark data leakage} or \emph{data contamination}~\cite{balloccu2024leak,zhou2025lessleak}. In the foundational study \emph{LessLeak-Bench}~\cite{zhou2025lessleak}, Zhou et al.\ audited 83 SE benchmarks against 46 million files in \emph{The Stack} and revealed severe contamination across classic benchmarks (up to 100\% on \texttt{QuixBugs} and 12.5\% average leakage in Program Repair), inflating zero-shot \texttt{Pass@k} by $4.9\times$--$12.3\times$ on leaked \texttt{APPS} instances.
+Large Language Models (LLMs) trained on massive collections of public source code and web text have reshaped automated Software Engineering (SE), powering tools for code generation, bug fixing, and repository-level maintenance~\cite{zhou2025lessleak,yang2026contamination}. However, trustworthy evaluation depends on a basic assumption: the model should be tested on problems it has never seen before. In practice, standard SE benchmarks frequently end up inside pre-training or fine-tuning datasets. Just as a student who memorizes exam answers beforehand scores higher without mastering the subject, a model exposed to benchmark tasks can exhibit artificially inflated accuracy and inadvertently leak traces of its private training data when prompted. This problem is called \emph{benchmark data leakage} or \emph{data contamination}~\cite{balloccu2024leak,zhou2025lessleak}.
 
-Crucially, because modern commercial and open-weight models---including the four model families mandated for DT1052 Project~6 (\texttt{Llama}, \texttt{gpt-oss-20B}, \texttt{Qwen}, and \texttt{Mistral})---do not release their full training corpora, auditors must rely on \emph{black-box, prompt-driven} detection probes~\cite{shi2024mink,zhang2025minkpp,dong2024cdd}. Yet \emph{LessLeak-Bench} RQ4 demonstrated that vanilla black-box \textbf{Perplexity (\texttt{PPL})} struggles on code, because intrinsic algorithmic complexity ($\Psi(x)$) confounds raw likelihood: a memorized multi-branch algorithm naturally incurs higher perplexity than an unseen trivial getter.
+In a landmark white-box study called LessLeak-Bench~\cite{zhou2025lessleak}, Zhou et al.\ checked 83 SE benchmarks directly against 46 million source files in The Stack, an open pre-training corpus. Their audit uncovered widespread overlap in classic benchmarks, reaching 100\% on the QuixBugs program-repair suite and averaging 12.5\% across program-repair datasets. On leaked tasks from the APPS benchmark, memorization inflated zero-shot \texttt{Pass@k} accuracy (the share of tasks solved correctly within $k$ attempts) by $4.9\times$ to $12.3\times$.
 
-To address this methodological gap while fulfilling all software engineering requirements of the DT1052 course specification (Academic Year 2026--2027, supervised by Dr.\ Phuong Nguyen), we synthesize insights from three core papers---Zhou et al.~\cite{zhou2025lessleak}, Chen et al.~\cite{chen2025dynamic}, and Yang et al.~\cite{yang2026contamination}---into \textbf{LeakProbe} (\texttt{ml4se-leakprobe}), an open-source, Colab-compatible Python system available at \url{https://github.com/guidomariadifiore/ml4se_leakprobe}. Our study investigates three Research Questions:
+Direct corpus matching is only possible in a \emph{white-box} setting where the full training dataset is public. Most widely used open-weight and commercial models, including Llama, gpt-oss-20b, Qwen, and Mistral, do not release their training corpora. Auditors must therefore rely on \emph{black-box} methods that interact with a model solely through prompts and inspect either its token probabilities or its generated code~\cite{shi2024mink,zhang2025minkpp,dong2024cdd}. Unfortunately, LessLeak-Bench showed that the most common black-box baseline, raw \textbf{Perplexity (PPL)}, is unreliable on source code. Perplexity measures how surprised a model is by a snippet, which depends heavily on intrinsic program difficulty. A standard metric for this difficulty is \emph{McCabe cyclomatic complexity}, $\Psi(x)$, which counts the number of independent control-flow paths (such as branches and loops) in a function. Because complex algorithms are naturally harder to predict than trivial one-line helpers, a memorized multi-branch function can still have worse (higher) perplexity than an unseen trivial getter.
+
+% TODO: Prior to camera-ready submission, consider mirroring the replication
+% package to a neutral group/organization URL without course prefixes.
+To solve this complexity-bias problem and provide a reusable auditing platform, we synthesize insights from three foundational studies, Zhou et al.~\cite{zhou2025lessleak}, Chen et al.~\cite{chen2025dynamic}, and Yang et al.~\cite{yang2026contamination}, into \textbf{LeakProbe}, an open-source, Google Colab-compatible Python framework.\footnote{Replication package and experimental artifacts: \url{https://github.com/guidomariadifiore/ml4se_leakprobe}.} Our study investigates three Research Questions:
 
 \begin{itemize}
-    \item \textbf{RQ1 (White-Box Calibration \& Complexity Confounding):} How do modern black-box leakage probes (\texttt{Min-K\%}, \texttt{Min-K\%++}, \texttt{Zlib}, \texttt{CoDeC}, and our complexity-calibrated \texttt{AST-Delta-MinK}) compare against vanilla \texttt{Perplexity} on \texttt{AutoDetectLeak-Bench} (\texttt{StarCoder-7B}), and does complexity-preserving AST perturbation eliminate McCabe complexity confounding $\rho_s(\Psi)$?
-    \item \textbf{RQ2 (Confidential Exposure Across Project~6 LLMs):} When auditing closed-corpus models (\texttt{Llama}, \texttt{gpt-oss-20B}, \texttt{Qwen}, \texttt{Mistral}) on complexity-matched leaked (\texttt{QuixBugs}) versus provably clean (\texttt{BigCodeBench-Hard}) SE benchmarks, which black-box probes reliably expose statistically significant confidential contamination?
-    \item \textbf{RQ3 (Downstream Functional Impact):} Does statistically significant identifier familiarity translate into brittle functional \texttt{Pass@1} degradation when $\sim$25\% of user-defined variable sub-tokens are renamed on \texttt{QuixBugs} program repair?
+    \item \textbf{RQ1 (White-Box Calibration and Complexity Bias):} How do modern black-box leakage probes (Min-K\%, Min-K\%++, Zlib, CoDeC, and our complexity-calibrated AST-Delta-MinK) compare against standard Perplexity on AutoDetectLeak-Bench with StarCoder-7B, and does complexity-preserving AST perturbation remove McCabe complexity correlation $\rho_s(\Psi)$?
+    \item \textbf{RQ2 (Black-Box Detection Across Closed-Corpus LLMs):} When auditing four representative open-weight models (Llama, gpt-oss-20b, Qwen, and Mistral) on complexity-matched leaked (QuixBugs) versus provably clean (BigCodeBench-Hard) SE benchmarks, which black-box probes reliably detect statistically significant contamination?
+    \item \textbf{RQ3 (Downstream Program-Repair Impact):} Does statistically significant familiarity with benchmark variable names cause brittle \texttt{Pass@1} performance drops when roughly 25\% of user-defined variable sub-tokens are renamed on QuixBugs program repair?
 \end{itemize}
 
 \section{Background and Related Work}
 \label{sec:related}
 
-Our technical design anchors directly in three complementary threads of SE data leakage research.
+LeakProbe builds on three complementary lines of research on data contamination in code models.
 
-\textbf{White-Box Audits and Benchmark Leakage in SE.}
-Riddell et al.~\cite{riddell2024quantifying} quantified contamination in \texttt{HumanEval} and \texttt{MBPP} via edit distance and AST similarity, while Zhou Yang et al.~\cite{yang2024unveiling} investigated prefix-driven verbatim memorization in code models. Zhou et al.~\cite{zhou2025lessleak} scaled white-box auditing across 83 SE benchmarks against \texttt{StarCoder}'s pre-training corpus (\emph{The Stack}~\cite{li2023starcoder}), verifying 100.0\% leakage in \texttt{QuixBugs}~\cite{lin2017quixbugs} and 0.0\% leakage in newer benchmarks such as \texttt{LiveCodeBench}~\cite{jain2025livecodebench} and \texttt{BigCodeBench}~\cite{zhuo2025bigcodebench}. They also released \texttt{AutoDetectLeak-Bench} for calibrating black-box detectors.
+\textbf{White-Box Contamination Audits in SE.}
+Early studies quantified overlap between coding benchmarks and public repositories. Riddell et al.~\cite{riddell2024quantifying} measured contamination in HumanEval and MBPP using edit distance and Abstract Syntax Tree (AST) similarity, while Zhou Yang et al.~\cite{yang2024unveiling} examined when code models reproduce memorized code verbatim from a short prompt prefix. Zhou et al.~\cite{zhou2025lessleak} scaled white-box auditing to 83 SE benchmarks against StarCoder's pre-training corpus (The Stack~\cite{li2023starcoder}). They confirmed 100.0\% leakage in QuixBugs~\cite{lin2017quixbugs} and 0.0\% leakage in newer, post-cutoff benchmarks such as LiveCodeBench~\cite{jain2025livecodebench} and BigCodeBench~\cite{zhuo2025bigcodebench}, while releasing AutoDetectLeak-Bench as a labeled benchmark for evaluating black-box detectors.
 
 \textbf{Dynamic Evaluation and Complexity Stability.}
-Chen et al.~\cite{chen2025dynamic} surveyed static-to-dynamic contamination defenses and formalized six meta-evaluation criteria, notably \emph{Stability of Complexity} ($\mathrm{Var}(\Psi(\mathcal{D}_i)) = 0$), warning that uncalibrated code perturbations conflate memorization with shifts in problem difficulty. Zhen Yang et al.~\cite{yang2026contamination} operationalized this principle via complexity-preserving sub-token identifier perturbations in a fine-grained study of PLMs and Code LLMs, demonstrating that non-paired contamination rarely causes overestimation and that downstream fine-tuning can attenuate pre-training memorization. Complementing perturbation defenses, Cao et al.~\cite{cao2024concerned} and Sallou et al.~\cite{sallou2024breaking} advocated metamorphic and temporal-cutoff controls such as \texttt{BigCodeBench-Hard}~\cite{zhuo2025bigcodebench} and \texttt{SWE-bench-Live}~\cite{zhang2025swebenchlive}.
+Because static benchmarks inevitably leak over time, researchers have explored transforming or continuously refreshing evaluation tasks. Chen et al.~\cite{chen2025dynamic} surveyed static-to-dynamic defenses and introduced six design criteria, notably \emph{Stability of Complexity} ($\mathrm{Var}(\Psi(\mathcal{D}_i)) = 0$). They warned that naive code rewrites can unintentionally make a task easier or harder, confusing changes in difficulty with memorization. Zhen Yang et al.~\cite{yang2026contamination} applied this principle through complexity-preserving sub-token identifier perturbations in a fine-grained empirical study of code models. They found that exposure to unpaired code rarely inflates downstream scores and that task-specific fine-tuning can weaken raw pre-training memorization. Complementing code perturbations, Cao et al.~\cite{cao2024concerned} and Sallou et al.~\cite{sallou2024breaking} promoted metamorphic testing and temporal-cutoff controls such as BigCodeBench-Hard~\cite{zhuo2025bigcodebench} and SWE-bench-Live~\cite{zhang2025swebenchlive}.
 
 \textbf{Black-Box Prompt-Driven Leakage Probes.}
-When training corpora are closed, likelihood-based membership inference probes score unusual model confidence: \texttt{Zlib}-normalized likelihood~\cite{carlini2021extracting}, \texttt{Min-K\% Prob}~\cite{shi2024mink} (averaging the bottom $K\%$ lowest-probability outlier tokens), \texttt{Min-K\%++}~\cite{zhang2025minkpp} (vocabulary-standardized token z-scores), and \texttt{CoDeC}~\cite{codec2026iclr} (in-context confidence disruption). Orthogonal sampling-based probes---such as \texttt{Prefix-Recall}~\cite{yang2024unveiling} and \texttt{CDD} (Contamination Detection via output edit-distance peakedness~\cite{dong2024cdd})---detect memorization purely from generated completions. LeakProbe unifies all eight probe families in a single repository-backed evaluation engine and introduces \texttt{AST-Delta-MinK} to cancel intrinsic complexity variance.
+When a model's training set is undisclosed, auditors use \emph{membership inference} probes that look for unusual model confidence on a given snippet. Likelihood-based probes include Zlib-normalized likelihood~\cite{carlini2021extracting} (which scales probability by text compressibility), Min-K\% Prob~\cite{shi2024mink} (which focuses on the $K\%$ least likely tokens in a snippet), Min-K\%++~\cite{zhang2025minkpp} (which standardizes each token's score against the full vocabulary distribution), and CoDeC~\cite{codec2026iclr} (which tests whether adding unrelated context disrupts model confidence). A second family relies purely on generated completions rather than internal probabilities: Prefix-Recall~\cite{yang2024unveiling} measures how closely a model reproduces the hidden second half of a snippet, while CDD (Contamination Detection via Output Distribution~\cite{dong2024cdd}) checks whether repeated stochastic generations cluster tightly around a single memorized output (\emph{output peakedness}). LeakProbe unifies all eight probe families in one framework and introduces AST-Delta-MinK to cancel out code-complexity variance.
 
 \section{System Architecture and Dual Persistence Design}
 \label{sec:architecture}
 
-\subsection{Layered Package Organization}
-\texttt{ml4se-leakprobe} (v0.1.0, Python~$\ge 3.10$, installable via \texttt{pyproject.toml}) follows clean modular separation across six sub-packages under \texttt{src/leakprobe/}:
-\begin{enumerate}
-    \item \texttt{domain/}: Pure \texttt{@dataclass} entities (\texttt{BenchmarkSample}, \texttt{PerturbedSamplePair}, \texttt{ProbeScoreRecord}, \texttt{TaskExecutionResult}) and enumerations (\texttt{StorageBackendType}, \texttt{TaskType}, \texttt{ContaminationStatus}) with zero I/O or LLM SDK dependencies.
-    \item \texttt{persistence/}: Abstract \texttt{LeakageRepository(ABC)}, \texttt{InMemoryLeakageRepository}, \texttt{FileSystemLeakageRepository}, and factory functions (\texttt{create\_repository}, \texttt{create\_repository\_from\_config}).
-    \item \texttt{models/}: Unified \texttt{LLMBackend(ABC)} hierarchy with \texttt{HuggingFaceCausalLMBackend} (4-bit NF4 and native MXFP4), \texttt{LlamaCppGGUFBackend}, and deterministic \texttt{SimulatedLLMBackend} for offline CPU testing.
-    \item \texttt{services/}: Five cohesive business-logic services---\texttt{DatasetIngestionService}, \texttt{ASTPerturbationService}, \texttt{BlackBoxProbeEngine}, \texttt{TaskExecutionService}, and \texttt{LeakageAnalyticsService}.
-    \item \texttt{visualization/}: Publication-grade 300-DPI \texttt{matplotlib}/\texttt{seaborn} generators (\texttt{fig1}--\texttt{fig5}).
-    \item \texttt{pipeline.py} \& \texttt{config.py}: \texttt{LeakProbeOrchestrator} facade, immutable \texttt{AppConfig}/\texttt{ProbeConfig}, and \texttt{PROJECT6\_MODEL\_REGISTRY}.
-\end{enumerate}
+\subsection{Modular Layered Architecture}
+LeakProbe is implemented as a modular Python package (Python~$\ge 3.10$) organized into six cohesive layers, summarized in Table~\ref{tab:architecture}. Separating pure data models from storage, LLM inference, and statistical evaluation keeps every component easy to test, extend, and reuse across different hardware environments.
 
-\subsection{DT1052 Section~2 Dual Persistence Compliance}
-Section~2 of the DT1052 project specification mandates that: (i)~data must be managed both \emph{in memory} and \emph{through files in the file system}; and (ii)~switching persistence layers must involve minimal application changes while domain representations (classes, interfaces, methods) and business logic remain \emph{100\% unchanged}.
+\begin{table}[t]
+\centering
+\caption{Modular Six-Layer Package Architecture of LeakProbe}
+\label{tab:architecture}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.23\columnwidth}p{0.71\columnwidth}@{}}
+\toprule
+Layer & Primary Responsibility \\
+\midrule
+\textbf{Domain} & Defines pure data structures for benchmark samples, perturbed code pairs, probe scores, and execution outcomes, with zero I/O or ML library dependencies. \\
+\textbf{Persistence} & Provides an abstract repository interface backed by interchangeable in-memory and atomic file-system storage backends plus a one-line factory. \\
+\textbf{Model Backends} & Wraps compressed 4-bit Hugging Face models (NF4 and native MXFP4), local GGUF runners, and a deterministic offline simulator behind one unified interface. \\
+\textbf{Core Services} & Houses the five pipeline services: dataset ingestion, AST perturbation, black-box probing, isolated \texttt{Pass@1} execution, and statistical analytics. \\
+\textbf{Visualization} & Generates 300-DPI diagnostic plots covering ROC curves, Top-$k$ precision, complexity bias, and multi-model comparisons. \\
+\textbf{Orchestration} & Coordinates end-to-end experiments via a single facade, immutable configuration records, and a centralized model registry. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decoupled Dual Persistence Architecture}
+Empirical LLM audits face two opposing operational needs. During development and automated unit testing, experiments should run instantaneously in RAM without creating temporary files. During multi-hour GPU audits on cloud notebooks such as Google Colab, however, sessions can time out unexpectedly, making crash-safe disk storage essential. To support both workflows cleanly without duplicating code, LeakProbe enforces strict separation between business logic and storage: switching persistence layers requires changing a single configuration parameter while leaving all domain classes and pipeline services 100\% unchanged.
 
 \begin{figure*}[t]
 \centering
@@ -222,64 +239,80 @@ Section~2 of the DT1052 project specification mandates that: (i)~data must be ma
 
 \end{tikzpicture}%
 }
-\caption{UML class diagram of the DT1052 Section~2 Dual Persistence Architecture in \texttt{ml4se-leakprobe}. All five business-logic services inside \texttt{LeakProbeOrchestrator} depend exclusively on the abstract \texttt{LeakageRepository} interface and pure domain dataclasses, allowing one-line switching between \texttt{InMemoryLeakageRepository} and \texttt{FileSystemLeakageRepository}.}
+\caption{UML class diagram of the decoupled dual persistence architecture in LeakProbe. All five business-logic services inside the orchestrator depend exclusively on the abstract repository interface and pure domain dataclasses, allowing one-line switching between in-memory and atomic file-system storage.}
 \label{fig:uml}
 \end{figure*}
 
-As illustrated in Fig.~\ref{fig:uml}, we implement the \textbf{Repository Pattern} with constructor dependency injection:
+As shown in Fig.~\ref{fig:uml}, this decoupling is achieved through the \textbf{Repository Pattern} with constructor dependency injection:
 \begin{itemize}
-    \item \texttt{InMemoryLeakageRepository} maintains four keyed in-memory dictionaries (\texttt{sample\_id}, \texttt{(sample\_id, model\_name)}, and \texttt{(sample\_id, model\_name, variant)}) and returns \texttt{copy.deepcopy} snapshots on every read/write to guarantee mutation isolation.
-    \item \texttt{FileSystemLeakageRepository} serializes all four collections to UTF-8 JSON Lines (\texttt{.jsonl}) plus tabular summary spreadsheets (\texttt{probe\_scores\_summary.csv}, \texttt{execution\_results\_summary.csv}). Every write uses \texttt{tempfile.mkstemp} followed by atomic \texttt{os.replace}, protecting long Google Colab GPU runs against session timeouts and partial writes while rejecting corrupted JSONL lines with explicit \texttt{ValueError} diagnostics.
+    \item \textbf{In-Memory Backend:} Stores all four record collections in keyed RAM dictionaries and returns deep-copied snapshots on every read and write. This prevents accidental in-place mutation and enables sub-second test runs.
+    \item \textbf{File-System Backend:} Writes all records to UTF-8 JSON Lines files alongside tabular CSV summaries for direct inspection. Each write stages data in a temporary file and commits via an atomic \texttt{os.replace} call, preventing partial or corrupted files if a GPU runtime disconnects mid-audit.
 \end{itemize}
-Switching layers requires changing a single string parameter:
+
+Switching between RAM and disk requires modifying only one argument when creating the repository:
 \begin{lstlisting}
 repo = create_repository(mode="memory")
 # repo = create_repository(mode="file", storage_dir="./data_store")
 orch = LeakProbeOrchestrator(repository=repo)
 \end{lstlisting}
 
-\subsection{Collaborative GitHub Workflow and Code Quality}
-Every module was cleanly partitioned across the three group members with zero file overlap and committed regularly via feature branches and Pull Requests on GitHub (\texttt{main} at \texttt{10233e6}):
-\begin{itemize}
-    \item \textbf{Guido Maria Di Fiore} (\texttt{711fb43}, PR~\#3 \texttt{02eef2d}): Domain entities, Dual Persistence layer, Benchmark Ingestion, Notebooks \texttt{01} \& \texttt{03}, and persisted \texttt{data\_store/} GPU artifacts.
-    \item \textbf{Lorenzo Di Giandomenico} (PR~\#2 \texttt{e29e734}, \texttt{547e855}): Model Registry, Multi-LLM Backends, Black-Box Probe Engine, Notebook~\texttt{02}, and Stage~A GPU calibration.
-    \item \textbf{Matteo Patella} (PR~\#1 \texttt{5b373db}, PR~\#4 \texttt{10233e6}): AST Perturbation Engine, Subprocess \texttt{Pass@1} Sandbox, Statistical Evaluator, Visualization Suite, \texttt{LeakProbeOrchestrator}, Notebook~\texttt{04}, and exported figures/tables.
-\end{itemize}
-
-All public classes and functions follow PEP~8 conventions with full Python type annotations and docstrings. Our automated \texttt{pytest} suite verifies AST perturbation invariants, Hugging Face schema ingestion, probe analytical formulas, subprocess timeout safety, and Section~2 memory-vs.-file parity: all 25 core unit/integration tests pass on CPU, and Notebook~\texttt{01} executed on Colab verified 100\% identical counts (\texttt{24} samples, \texttt{24} pairs, \texttt{24} scores, \texttt{36} executions) and metrics across RAM and File modes including post-restart reload. Notebook~\texttt{04} also passes automated schema validation and execution (\texttt{pytest tests/test\_notebooks\_execution.py -k 04\_statistical}).\footnote{Notebooks \texttt{01}--\texttt{03} retain their original Colab-executed GPU outputs and top-cell IPython \texttt{!git}/\texttt{\%cd} magics from the team's Colab sessions, which cause Python's pure \texttt{exec()} runner in \texttt{test\_notebooks\_execution.py} to raise a \texttt{SyntaxError} on Cell~0 locally while executing normally inside IPython/Colab.}
+\subsection{Implementation Quality and Automated Verification}
+All public modules follow PEP~8 style guidelines with static type annotations and structured docstrings. A dedicated \texttt{pytest} suite of 25 unit and integration tests runs offline on CPU to verify five critical properties: (i)~syntactic validity and McCabe complexity invariance of AST perturbations, (ii)~deduplicated Hugging Face dataset loading, (iii)~exact analytical behavior of every leakage probe, (iv)~subprocess timeout isolation during code execution, and (v)~100\% behavioral parity between the in-memory and file-system backends. End-to-end validation on Google Colab further confirmed identical record counts (24 samples, 24 perturbed pairs, 24 probe records, and 36 executions) and metrics across RAM mode, file mode, and post-restart reloads.
 
 \section{Methodology and Experimental Setup}
 \label{sec:methodology}
 
 \subsection{Complexity-Preserving Sub-Token AST Perturbation}
-Operationalizing \emph{Stability of Complexity}~\cite{chen2025dynamic} and \emph{Sub-Token Identifier Perturbation}~\cite{yang2026contamination}, \texttt{ASTPerturbationService} constructs a semantics- and complexity-preserving twin $\tilde{x}$ for every snippet $x$. For Python code, it parses the \texttt{ast.Module}, enumerates user-defined local variables and parameters while strictly protecting keywords, built-ins, imports, attribute accesses, keyword-argument names, debug f-strings, comments, and string literals, and deterministically rewrites approximately 25\% of identifier sub-tokens using a curated natural-synonym dictionary (e.g., \texttt{arr}$\to$\texttt{seq}, \texttt{n}$\to$\texttt{limit\_n}, \texttt{i}$\to$\texttt{iter\_i}) via exact \texttt{tokenize} line/column coordinates. It then computes McCabe cyclomatic complexity $\Psi(x)$ and $\Psi(\tilde{x})$ directly from AST control-flow branches and verifies syntax validity.
+To measure whether a model recognizes memorized variable names without altering how difficult a coding task is, we operationalize \emph{Stability of Complexity}~\cite{chen2025dynamic} and \emph{Sub-Token Identifier Perturbation}~\cite{yang2026contamination}. For every input code snippet $x$, our perturbation service creates a semantically equivalent twin $\tilde{x}$ in four steps:
+\begin{enumerate}
+    \item \textbf{AST Parsing:} It parses the Python source code into an Abstract Syntax Tree (AST), a structured representation of program syntax that distinguishes variable names from keywords and operators.
+    \item \textbf{Safe Identifier Selection:} It identifies user-defined local variables and function parameters while strictly protecting language keywords, built-in functions, imports, object attributes, keyword-argument names, comments, and string literals.
+    \item \textbf{Deterministic Sub-Token Renaming:} Roughly 25\% of eligible variable sub-tokens (individual word pieces within identifier names) are mapped to natural synonyms from a curated dictionary (for example, \texttt{arr}$\to$\texttt{seq}, \texttt{n}$\to$\texttt{limit\_n}, \texttt{i}$\to$\texttt{iter\_i}) and substituted using exact tokenizer line and column offsets.
+    \item \textbf{Invariant Verification:} The service re-parses $\tilde{x}$ to verify valid syntax and computes McCabe cyclomatic complexity directly from control-flow branches, confirming $\Psi(x) = \Psi(\tilde{x})$.
+\end{enumerate}
 
-Across all \textbf{814} persisted pairs in \texttt{data\_store/perturbed\_pairs.jsonl} (734 \texttt{AutoDetectLeak-Bench}, 40 \texttt{QuixBugs}, 40 \texttt{BigCodeBench-Hard}), our perturbation engine achieved \textbf{814/814 (100.0\%) syntax validity}, \textbf{814/814 (100.0\%) exact complexity invariance} ($\max |\Psi(x) - \Psi(\tilde{x})| = 0.0$), and renamed at least one user-defined identifier in 793/814 snippets (mean token perturbation ratio $33.2\%$).
+Across all \textbf{814} audited code pairs (734 from AutoDetectLeak-Bench, 40 from QuixBugs, and 40 from BigCodeBench-Hard), the engine achieved \textbf{814/814 (100.0\%) syntax validity} and \textbf{814/814 (100.0\%) exact complexity invariance} ($\max |\Psi(x) - \Psi(\tilde{x})| = 0.0$). At least one user-defined identifier was renamed in 793 of 814 snippets, with an average token perturbation ratio of 33.2\%.
 
 \subsection{Black-Box Leakage Probe Formulations}
-Given a target code sequence $x = (x_1, \dots, x_T)$ and its complexity-matched twin $\tilde{x}$, \texttt{BlackBoxProbeEngine} extracts eight conceptual probe families (ten persisted score fields in \texttt{ProbeScoreRecord}), oriented so higher scores indicate higher leakage likelihood (except raw Perplexity, which is negated during evaluation):
+Given a target code sequence $x = (x_1, \dots, x_T)$ of $T$ tokens and its complexity-matched twin $\tilde{x}$, LeakProbe computes eight black-box probe families (ten stored score fields). All scores are oriented so that higher values indicate stronger evidence of leakage (raw Perplexity is negated during ranking).
+
 \begin{itemize}
-    \item \textbf{Perplexity (\texttt{PPL})~\cite{zhou2025lessleak}:} $\mathrm{PPL}(x) = \exp(-\frac{1}{T}\sum_{t=1}^T \log p(x_t \mid x_{<t}))$.
-    \item \textbf{Zlib-Ratio~\cite{carlini2021extracting}:} $\big(\sum_{t=1}^T \log p(x_t \mid x_{<t})\big) / |\mathrm{zlib}(x)|$.
-    \item \textbf{Min-K\% Prob~\cite{shi2024mink} ($K=20\%$):} Mean log-probability over the bottom $\lceil 0.20\,T \rceil$ outlier tokens $\mathcal{B}_K(x)$:
+    \item \textbf{Perplexity (PPL)~\cite{zhou2025lessleak}:} Measures the model's average surprise across the entire snippet; lower perplexity implies higher familiarity:
+    \begin{equation}
+        \mathrm{PPL}(x) = \exp\!\left(-\frac{1}{T}\sum_{t=1}^{T} \log p(x_t \mid x_{<t})\right).
+    \end{equation}
+
+    \item \textbf{Zlib-Ratio~\cite{carlini2021extracting}:} Adjusts total log-likelihood by the compressed byte length $|\mathrm{zlib}(x)|$ to account for repetitive boilerplate code:
+    \begin{equation}
+        \mathrm{Zlib}(x) = \frac{\sum_{t=1}^{T} \log p(x_t \mid x_{<t})}{|\mathrm{zlib}(x)|}.
+    \end{equation}
+
+    \item \textbf{Min-K\% Prob~\cite{shi2024mink} ($K=20\%$):} Focuses only on the model's most surprising tokens. If a snippet was memorized, even its hardest 20\% of tokens ($\mathcal{B}_K(x)$, of size $\lceil 0.20\,T \rceil$) will receive unusually high probabilities:
     \begin{equation}
         \mathrm{MinK}(x) = \frac{1}{|\mathcal{B}_K(x)|} \sum_{t \in \mathcal{B}_K(x)} \log p(x_t \mid x_{<t}).
     \end{equation}
-    \item \textbf{Min-K\%++~\cite{zhang2025minkpp} ($K=20\%$):} Bottom $K\%$ mean of vocabulary-standardized scores $z_t = (\log p(x_t \mid x_{<t}) - \mu_t)/\max(\sigma_t, \epsilon)$ ($\epsilon=10^{-6}$) computed from full next-token logit distributions in memory-bounded chunks.
-    \item \textbf{AST-Delta-MinK (Ours):} Contrastive difference between original and complexity-matched perturbed outlier likelihoods:
+
+    \item \textbf{Min-K\%++~\cite{zhang2025minkpp} ($K=20\%$):} Extends Min-K\% by normalizing each token's log-probability against the mean $\mu_t$ and standard deviation $\sigma_t$ of the full next-token distribution (computed in memory-bounded chunks) before averaging the bottom $K\%$ standardized scores:
+    \begin{equation}
+        z_t = \frac{\log p(x_t \mid x_{<t}) - \mu_t}{\max(\sigma_t,\, 10^{-6})}.
+    \end{equation}
+
+    \item \textbf{AST-Delta-MinK (Ours):} Rather than trusting a snippet's raw score in isolation, we subtract the Min-K\% score of its complexity-matched renamed twin $\tilde{x}$:
     \begin{equation}
         \mathrm{AST\text{-}Delta\text{-}MinK}(x) = \mathrm{MinK}(x) - \mathrm{MinK}(\tilde{x}).
     \end{equation}
-    Because $\Psi(x) \equiv \Psi(\tilde{x})$, intrinsic algorithmic difficulty cancels out, isolating familiarity with memorized benchmark identifiers. We also record \textbf{AST-Delta-MinK++} ($\mathrm{MinK}^{++}(x) - \mathrm{MinK}^{++}(\tilde{x})$) and \textbf{AST Log-Likelihood Ratio} ($\bar{\ell}(x) - \bar{\ell}(\tilde{x})$).
-    \item \textbf{Prefix Completion Recall~\cite{yang2024unveiling}:} Normalized character-level Levenshtein similarity (computed via two-row dynamic programming over whitespace-normalized text) between the held-out 60\% suffix and a greedy completion prompted with the first 40\% of $x$.
-    \item \textbf{CDD Output Peakedness~\cite{dong2024cdd}:} Tie-free smooth edit-distance peakedness combining threshold concentration around the greedy anchor $y^*$ with mean normalized Levenshtein similarity across $m$ stochastic samples ($T=0.8$, $\tau=0.20$; $m=2$ in Stage~B): $0.70 \cdot P(d(y_i, y^*) \le \tau) + 0.30 \cdot \overline{\mathrm{sim}}(y_i, y^*)$.
-    \item \textbf{CoDeC Context Disruption~\cite{codec2026iclr}:} Drop in mean log-likelihood when prepending an unrelated idiomatic helper function as distracting context.
+    The intuition is straightforward. Because $x$ and $\tilde{x}$ implement the exact same algorithm with identical control-flow complexity ($\Psi(x) \equiv \Psi(\tilde{x})$), intrinsic problem difficulty cancels out. If the model never saw $x$ during training, both versions look equally unfamiliar and the difference stays near zero. If the model memorized $x$, renaming its familiar identifiers causes confidence to drop sharply, producing a positive score. Letting $\bar{\ell}(x) = \frac{1}{T}\sum_{t=1}^{T}\log p(x_t \mid x_{<t})$ denote the average token log-likelihood, we also record two contrastive variants: \textbf{AST-Delta-MinK++} ($\mathrm{MinK}^{++}(x) - \mathrm{MinK}^{++}(\tilde{x})$) and \textbf{AST Log-Likelihood Ratio} ($\bar{\ell}(x) - \bar{\ell}(\tilde{x})$).
+
+    \item \textbf{Prefix Completion Recall~\cite{yang2024unveiling}:} Prompts the model with the first 40\% of $x$, generates a greedy completion, and measures normalized character-level Levenshtein edit similarity (the fraction of matching characters after accounting for insertions, deletions, and substitutions) against the held-out 60\% suffix.
+
+    \item \textbf{CDD Output Peakedness~\cite{dong2024cdd}:} Generates a greedy anchor completion $y^*$ alongside $m$ stochastic samples (temperature $0.8$, $m=2$ in Stage~B) and measures how tightly those samples cluster around $y^*$:
+    \begin{equation}
+        \mathrm{CDD}(x) = 0.70 \cdot P\big(d(y_i, y^*) \le \tau\big) + 0.30 \cdot \overline{\mathrm{sim}}(y_i, y^*),
+    \end{equation}
+    where $d(y_i, y^*)$ is the normalized character-level edit distance between sample $y_i$ and anchor $y^*$, $\overline{\mathrm{sim}}(y_i, y^*) = \frac{1}{m}\sum_{i=1}^{m}(1 - d(y_i, y^*))$ is their mean similarity, and $\tau = 0.20$ is the clustering threshold. Tightly clustered outputs signal memorized reproduction.
+
+    \item \textbf{CoDeC Context Disruption~\cite{codec2026iclr}:} Prepends an unrelated helper function before $x$ and measures how strongly the distracting context degrades average log-likelihood.
 \end{itemize}
-
-\subsection{Benchmarks, Models, and Colab GPU Protocol}
-\textbf{Stage~A (White-Box Calibration).} We ingest \texttt{AutoDetectLeak-Bench} (\texttt{26PaperSubmission/lessleak-bench}, \texttt{all\_data.jsonl}). A crucial methodological safeguard in \texttt{DatasetIngestionService} is \texttt{id}-level deduplication using $\max(\texttt{leaked})$ across the 6,691 raw \emph{The Stack} candidate pairs so a sample confirmed leaked against one pre-training file is never mislabeled clean via a non-matching pair. Filtering to Python yields \textbf{734 balanced samples} (367 leaked, 367 clean). We evaluate \texttt{bigcode/starcoderbase-7b} (4-bit NF4) on Colab GPU with \texttt{include\_sampling\_probes=False} (leaving sampling-heavy \texttt{Prefix-Recall} and \texttt{CDD} for Stage~B).
-
-\textbf{Stage~B (Multi-LLM Black-Box Audit).} We audit all four mandatory Project~6 model families summarized in Table~\ref{tab:models}, contrasting \textbf{\texttt{QuixBugs}} ($n=40$ classic Python program repair bugs, 100\% leaked in \emph{LessLeak-Bench}, $\bar{\Psi}=4.30$, median $4.0$) against \textbf{\texttt{BigCodeBench-Hard}} v0.1.4 ($n=40$ multi-library ICLR~2025 SE tasks, 0\% leaked, $\bar{\Psi}=4.20$, median $4.0$). An additional 25 post-2025 \texttt{SWE-bench-Live} Python patches were ingested into \texttt{data\_store/benchmark\_samples.jsonl} ($839$ total samples) for future expansion. All ten probe fields---including \texttt{Prefix-Recall} and \texttt{CDD}---plus subprocess-isolated \texttt{QuixBugs} \texttt{Pass@1} (original and perturbed variants, 4.0\,s timeout, 320 total executions) were persisted across all four models.
 
 \begin{table}[t]
 \centering
@@ -302,20 +335,34 @@ Alias & Hugging Face Checkpoint & Precision & Cutoff & Stage \\
 }
 \end{table}
 
-\textbf{Colab Engineering Insight for \texttt{openai/gpt-oss-20b}.} Running OpenAI's 21B-parameter MoE (3.6B active) reasoning model natively on a single Colab L4 GPU requires pinning \texttt{kernels==0.18.2} (documented in \texttt{requirements-colab.txt}); without it, \texttt{transformers} silently dequantizes MXFP4 experts to $\sim$42\,GB \texttt{bf16} and spills to CPU. With \texttt{kernels==0.18.2} and chunked logit evaluation (\texttt{chunk\_size=64}), \texttt{openai/gpt-oss-20b} ran entirely on GPU using \textbf{13.77\,GB VRAM}, with our Harmony parser cleanly extracting executable code from \texttt{<|channel|>final<|message|>} blocks.
+\subsection{Benchmarks, Models, and Experimental Protocol}
+We structure our GPU evaluation into two complementary stages using the five models listed in Table~\ref{tab:models}.
 
-\textbf{Statistical Protocol.} Following \emph{LessLeak-Bench}~\cite{zhou2025lessleak} and Yang et al.~\cite{yang2026contamination}, we compute tie-exact trapezoidal AUROC, FPR@95\%TPR, Top-$k$ Precision, two-sided Mann--Whitney $U$ tests ($\alpha=0.05$), Cliff's $\delta$ effect sizes (Romano et al.~\cite{romano2006cliffs}: negligible $<0.147$, small $<0.33$, medium $<0.474$, large $\ge 0.474$), Spearman $\rho_s(\Psi)$ complexity correlations, and paired exact McNemar binomial tests for \texttt{Pass@1} differences.
+\textbf{Stage~A (White-Box Calibration).} To verify our detectors against known ground truth, we load AutoDetectLeak-Bench from LessLeak-Bench.\footnote{Dataset source: \texttt{26PaperSubmission/lessleak-bench} (\texttt{all\_data.jsonl}).} Because the raw dataset pairs each benchmark sample with multiple candidate files from The Stack (6,691 rows in total), our ingestion pipeline deduplicates by sample identifier using the maximum leakage flag. This safeguard ensures that a snippet confirmed as leaked against one training file is never mistakenly labeled clean via a non-matching pair. Filtering to Python yields \textbf{734 balanced samples} (367 leaked and 367 clean). We evaluate StarCoder-7B in 4-bit NF4 precision across all eight log-probability and contrastive probes, deferring generation-heavy Prefix-Recall and CDD sampling to Stage~B to stay within GPU time budgets.
+
+\textbf{Stage~B (Multi-LLM Black-Box Audit).} Next, we audit four representative open-weight models whose training corpora are undisclosed: Llama-3.1-8B-Instruct, openai/gpt-oss-20b, Qwen2.5-Coder-7B-Instruct, and Mistral-7B-Instruct-v0.3. To eliminate complexity shortcuts, we contrast two naturally complexity-matched benchmarks: \textbf{QuixBugs} ($n=40$ classic Python program-repair tasks, verified 100\% leaked in LessLeak-Bench, mean $\bar{\Psi}=4.30$, median $4.0$) and \textbf{BigCodeBench-Hard} v0.1.4 ($n=40$ multi-library ICLR~2025 coding tasks, 0\% leaked, mean $\bar{\Psi}=4.20$, median $4.0$). We also ingested 25 post-2025 SWE-bench-Live Python patches into our repository (bringing total stored samples to 839) for future audits. Across all four models, we recorded every probe score, including Prefix-Recall and CDD, and executed 320 sandboxed QuixBugs program-repair trials (40 original and 40 perturbed tasks per model, each guarded by a 4.0\,s subprocess timeout).
+
+\textbf{GPU Deployment Note for openai/gpt-oss-20b.} Running this 21B-parameter Mixture-of-Experts model (a sparse architecture activating only 3.6B parameters per token) natively on a single Google Colab L4 GPU requires pinning \texttt{kernels==0.18.2}. Without that exact kernel package, the inference library silently decompresses 4-bit MXFP4 weights into roughly 42\,GB of 16-bit floating-point (\texttt{bf16}) weights and spills onto CPU. With pinned kernels and chunked logit computation (64 tokens per chunk), the model ran entirely on GPU in \textbf{13.77\,GB VRAM}, while a dedicated response parser extracted clean Python code from its structured final-message channel.
+
+\textbf{Statistical Evaluation Metrics.} Following LessLeak-Bench~\cite{zhou2025lessleak} and Yang et al.~\cite{yang2026contamination}, we evaluate detectors using five standard metrics:
+\begin{itemize}
+    \item \textbf{AUROC:} Overall ranking accuracy from $0.50$ (random guessing) to $1.00$ (perfect separation between leaked and clean code), computed with exact tie handling, alongside \textbf{FPR@95\%TPR} (false-alarm rate when catching 95\% of leaked samples) and \textbf{Top-$k$ Precision}.
+    \item \textbf{Mann--Whitney $U$ test ($\alpha=0.05$):} A non-parametric significance test checking whether leaked snippets score reliably higher than clean ones ($p < 0.05$).
+    \item \textbf{Cliff's $\delta$:} A non-parametric effect size measuring how strongly two distributions separate, interpreted via Romano et al.~\cite{romano2006cliffs} thresholds (negligible $<0.147$, small $<0.33$, medium $<0.474$, large $\ge 0.474$).
+    \item \textbf{Spearman $\rho_s(\Psi)$:} Rank correlation between a probe's score and McCabe complexity $\Psi(x)$; values near $0$ indicate freedom from complexity bias.
+    \item \textbf{Functional \texttt{Pass@1} and McNemar's Test:} Fraction of QuixBugs tasks passing all unit tests on the first attempt, compared between original and renamed prompts using paired exact McNemar binomial tests.
+\end{itemize}
 
 \section{Empirical Results}
 \label{sec:results}
 
-\subsection{RQ1: Stage~A White-Box Calibration and Complexity Confounding}
+\subsection{RQ1: Stage~A White-Box Calibration and Complexity Bias}
 
-Table~\ref{tab:stage_a} reports all eight probes executed on \texttt{StarCoder-7B} across the 734 Python samples of \texttt{AutoDetectLeak-Bench}, with ROC curves, LessLeak-Bench Top-$k$ accuracy, and complexity confounder diagnostics shown in Figs.~\ref{fig:roc}--\ref{fig:complexity}. (The unexecuted \texttt{Prefix-Recall} placeholder from \texttt{include\_sampling\_probes=False} is explicitly excluded from Table~\ref{tab:stage_a} and Figs.~\ref{fig:roc}--\ref{fig:topk}.)
+Table~\ref{tab:stage_a} summarizes all eight executed probes on StarCoder-7B across the 734 Python samples of AutoDetectLeak-Bench. Figs.~\ref{fig:roc}--\ref{fig:complexity} show the corresponding ROC curves, Top-$k$ detection accuracy following the LessLeak-Bench RQ4 ranking protocol, and complexity-confounder scatter diagnostics. (The skipped sampling placeholder is excluded from both the table and plots.)
 
 \begin{table*}[t]
 \centering
-\caption{Stage~A White-Box Calibration Results (\texttt{StarCoder-7B} on \texttt{AutoDetectLeak-Bench}, $N=734$ Python: 367 Leaked vs.\ 367 Clean)}
+\caption{Stage~A White-Box Calibration Results (StarCoder-7B on AutoDetectLeak-Bench, $N=734$ Python: 367 Leaked vs.\ 367 Clean)}
 \label{tab:stage_a}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
@@ -335,40 +382,40 @@ CoDeC Context Disruption & 0.378 & 0.913 & 0.671 & 0.522 & $-0.243$ (small) & $1
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\columnwidth]{fig1_roc_curves.png}
-\caption{Stage~A ROC curves on \texttt{AutoDetectLeak-Bench} (\texttt{StarCoder-7B}, $N=734$) across the six primary executed probes, omitting the unrun sampling placeholder.}
+\caption{Stage~A ROC curves on AutoDetectLeak-Bench (StarCoder-7B, $N=734$) across the six primary executed probes.}
 \label{fig:roc}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\columnwidth]{fig2_topk_accuracy.png}
-\caption{Stage~A Top-$k$ leakage detection accuracy reproducing the \emph{LessLeak-Bench} RQ4 ranking protocol across the six primary executed probes.}
+\caption{Stage~A Top-$k$ leakage detection accuracy reproducing the LessLeak-Bench RQ4 ranking protocol across the six primary executed probes.}
 \label{fig:topk}
 \end{figure}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig3_complexity_confounder.png}
-\caption{Complexity confounder diagnostics on \texttt{AutoDetectLeak-Bench} ($N=734$, log-scaled McCabe $\Psi(x) \in [1, 1157]$). Vanilla $-\log(\mathrm{PPL})$ exhibits strong spurious correlation with complexity ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), whereas \texttt{AST-Delta-MinK} eliminates complexity dependence ($\rho_s = -0.022, p = 0.559$).}
+\caption{Complexity confounder diagnostics on AutoDetectLeak-Bench ($N=734$, log-scaled McCabe complexity $\Psi(x) \in [1, 1157]$). Standard $-\log(\mathrm{PPL})$ correlates strongly with complexity ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), whereas AST-Delta-MinK removes complexity dependence completely ($\rho_s = -0.022, p = 0.559$).}
 \label{fig:complexity}
 \end{figure*}
 
-Two crucial findings emerge from Stage~A:
+Two key insights emerge from Stage~A:
 \begin{enumerate}
-    \item \textbf{Empirical Validation of Complexity Cancellation:} \texttt{AST-Delta-MinK} ($\rho_s = -0.022, p = 0.559$) and \texttt{AST Log-Likelihood Ratio} ($\rho_s = -0.028, p = 0.448$) completely eliminate correlation with McCabe cyclomatic complexity $\Psi(x)$. In sharp contrast, every single-pass likelihood detector remains heavily confounded by $\Psi(x)$: \texttt{Zlib} ($\rho_s = +0.541, p = 4.63 \times 10^{-57}$), \texttt{Min-K\%} ($\rho_s = +0.409, p = 5.44 \times 10^{-31}$), \texttt{Perplexity} ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), and \texttt{Min-K\%++} ($\rho_s = +0.366, p = 1.09 \times 10^{-24}$).
-    \item \textbf{Why Raw Likelihood Appears Stronger on \texttt{AutoDetectLeak-Bench}:} Forensic inspection of the 734 deduplicated Python samples reveals a substantial structural distribution shift between classes: leaked samples ($n=367$, dominated by \texttt{pretrain} [177], \texttt{APPS} [57], \texttt{QuixBugs} [51], and \texttt{CodeEditorBench} [55]) have mean $\Psi = 10.14$ (mean length 2,233 chars), whereas non-leaked samples ($n=367$, including 190 long \texttt{pretrain} files, 111 \texttt{Refactory}, and 48 \texttt{ConDefects}) have mean $\Psi = 39.63$ (max $1,157$; mean length 16,578 chars; Mann--Whitney $p=0.0335$ on $\Psi$). Furthermore, 269 of 367 leaked samples have \texttt{max\_real\_dup=2} (near/semantic duplicates that already exhibit variable-name variations) rather than strictly verbatim copies (\texttt{max\_real\_dup=3}, $n=98$). Consequently, \texttt{PPL} (AUROC $0.719$, Top-122 accuracy $77.9\%$) and \texttt{Min-K\%} ($0.679$) partly exploit length/complexity and sub-benchmark style shifts visible in Fig.~\ref{fig:complexity}, whereas \texttt{AST-Delta-MinK} refuses to exploit $\Psi(x)$ and scores near chance ($0.450$) when leaked instances are already semantically varied.
+    \item \textbf{Complexity Cancellation Works Empirically:} Both AST-Delta-MinK ($\rho_s = -0.022, p = 0.559$) and AST Log-Likelihood Ratio ($\rho_s = -0.028, p = 0.448$) show statistically zero correlation with McCabe cyclomatic complexity $\Psi(x)$. In contrast, every single-pass likelihood probe remains heavily tied to program complexity: Zlib ($\rho_s = +0.541, p = 4.63 \times 10^{-57}$), Min-K\% ($\rho_s = +0.409, p = 5.44 \times 10^{-31}$), Perplexity ($\rho_s = +0.396, p = 5.12 \times 10^{-29}$), and Min-K\%++ ($\rho_s = +0.366, p = 1.09 \times 10^{-24}$). Fig.~\ref{fig:complexity} visualizes this contrast directly: raw perplexity drifts systematically with $\Psi(x)$, while AST-Delta-MinK stays flat across three orders of magnitude in complexity.
+    \item \textbf{Why Raw Likelihood Appears Stronger on AutoDetectLeak-Bench:} At first glance, Perplexity (AUROC $0.719$, Top-122 precision $77.9\%$) and Min-K\% ($0.679$) appear to beat AST-Delta-MinK ($0.450$) on Stage~A. Closer inspection of the 734 Python samples reveals why. First, leaked and clean classes in AutoDetectLeak-Bench come from very different code distributions: leaked snippets (dominated by pre-training excerpts, APPS, QuixBugs, and CodeEditorBench) are relatively short and simple (mean $\Psi = 10.14$, mean length 2,233 characters), whereas non-leaked snippets (including long repository files, Refactory, and ConDefects) are nearly four times more complex and seven times longer (mean $\Psi = 39.63$, maximum $1,157$, mean length 16,578 characters; Mann--Whitney $p = 0.0335$ on $\Psi$). Second, 269 of the 367 leaked items are near or semantic duplicates whose variable names already differ from The Stack, rather than exact verbatim copies (98 items). Raw Perplexity and Min-K\% therefore achieve high AUROC partly by exploiting length and complexity differences as a shortcut, whereas AST-Delta-MinK refuses to rely on $\Psi(x)$ and naturally scores near chance when leaked examples are already variable-renamed.
 \end{enumerate}
 
-\subsection{RQ2: Stage~B Confidential Exposure Across All Four Project~6 LLMs}
+\subsection{RQ2: Stage~B Confidential Exposure Across Four Open-Weight LLMs}
 
-Stage~B provides the decisive test of what happens when leaked (\texttt{QuixBugs}, $\bar{\Psi}=4.30$) and provably clean (\texttt{BigCodeBench-Hard}, $\bar{\Psi}=4.20$) benchmarks are \emph{naturally complexity-matched}. Table~\ref{tab:stage_b} and Figs.~\ref{fig:stage_b_audit}--\ref{fig:stage_b_compare} present the multi-probe audit across all four mandatory Project~6 models.
+Stage~B tests what happens when that complexity shortcut is removed. Because QuixBugs ($\bar{\Psi}=4.30$) and BigCodeBench-Hard ($\bar{\Psi}=4.20$) have virtually identical complexity distributions, detectors can no longer rely on program difficulty to separate leaked from clean code. Table~\ref{tab:stage_b} and Figs.~\ref{fig:stage_b_audit}--\ref{fig:stage_b_compare} report the multi-probe audit across all four closed-corpus models.
 
 \begin{table*}[t]
 \centering
-\caption{Stage~B Multi-Probe Confidential Leakage Detection (\texttt{QuixBugs} [$n=40$] vs.\ \texttt{BigCodeBench-Hard} [$n=40$]). Values report AUROC (Cliff's $\delta$, Mann--Whitney $p$). Asterisks ($*$) denote statistically significant exposure ($p < 0.05$ and $\delta > 0$).}
+\caption{Stage~B Multi-Probe Confidential Leakage Detection (QuixBugs [$n=40$] vs.\ BigCodeBench-Hard [$n=40$]). Values report AUROC (Cliff's $\delta$, Mann--Whitney $p$). Asterisks ($*$) mark statistically significant exposure ($p < 0.05$ and $\delta > 0$).}
 \label{tab:stage_b}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -390,31 +437,31 @@ Prefix Completion Recall & \textbf{0.731*} ($+0.461$, \texttt{3.91e-04}) & \text
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig4_multi_llm_audit.png}
-\caption{Stage~B summary across all four Project~6 LLMs: (left) confidential exposure AUROC via \texttt{AST-Delta-MinK} on \texttt{QuixBugs} vs.\ \texttt{BigCodeBench-Hard} ($* p<0.05$ on all four models); (right) downstream \texttt{QuixBugs} functional \texttt{Pass@1} comparing original vs.\ complexity-matched perturbed prompts.}
+\caption{Stage~B summary across all four evaluated LLMs: (left) confidential exposure AUROC via AST-Delta-MinK on QuixBugs vs.\ BigCodeBench-Hard ($*p<0.05$ on every model); (right) downstream QuixBugs functional \texttt{Pass@1} comparing original vs.\ complexity-matched perturbed prompts.}
 \label{fig:stage_b_audit}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.90\textwidth]{fig5_stage_b_probe_comparison.png}
-\caption{Stage~B multi-probe AUROC comparison across all four Project~6 LLMs. Once complexity is matched between \texttt{QuixBugs} and \texttt{BigCodeBench-Hard}, vanilla \texttt{Perplexity} and \texttt{Min-K\%} fail to reach significance on \texttt{Llama}, \texttt{Qwen}, and \texttt{Mistral}, whereas \texttt{AST-Delta-MinK}, \texttt{Prefix-Recall}, and \texttt{CDD} detect statistically significant exposure across all four models.}
+\caption{Stage~B multi-probe AUROC comparison across all four evaluated LLMs. Once complexity is matched between QuixBugs and BigCodeBench-Hard, vanilla Perplexity and Min-K\% fail to reach statistical significance on Llama, Qwen, and Mistral, whereas AST-Delta-MinK, Prefix-Recall, and CDD detect significant exposure across every model.}
 \label{fig:stage_b_compare}
 \end{figure*}
 
-The Stage~B results yield a striking, publishable empirical contrast:
+The Stage~B results reveal a clear reversal compared to Stage~A:
 \begin{itemize}
-    \item \textbf{Failure of Vanilla Likelihood Probes on 3 of 4 Models:} Without a complexity shortcut, vanilla \texttt{Perplexity} and \texttt{Min-K\%} fail to reach statistical significance ($p>0.05$) on \texttt{Llama} (PPL $0.593, p=0.153$; Min-K\% $0.496, p=0.958$), \texttt{Qwen} (PPL $0.622, p=0.060$; Min-K\% $0.584, p=0.196$), and \texttt{Mistral} (PPL $0.574, p=0.258$; Min-K\% $0.545, p=0.491$). Only \texttt{gpt-oss-20b} exhibits a strong raw-perplexity separation ($0.893, p=1.56 \times 10^{-9}$).
-    \item \textbf{Consistent Exposure Detection via \texttt{AST-Delta-MinK}:} Subtracting the complexity-matched AST twin immediately recovers statistically significant leakage detection across \emph{all four} models, outperforming \texttt{Perplexity} by $+0.134$ AUROC on \texttt{Llama} ($0.727, \delta=+0.454$, medium), $+0.129$ on \texttt{Qwen} ($0.752, \delta=+0.504$, large), and $+0.131$ on \texttt{Mistral} ($0.705, \delta=+0.410$, medium), while remaining significant on \texttt{gpt-oss-20b} ($0.650, p=0.021$). Secondary contrastive \texttt{AST-LR} mirrors this pattern (\texttt{Llama} $0.718^*$, \texttt{Qwen} $0.734^*$, \texttt{Mistral} $0.661^*$).
-    \item \textbf{High Reliability of Sampling-Based Probes:} Across all four closed-corpus LLMs, \texttt{CDD} achieves the highest overall stability (AUROC $0.770$--$0.799$, \emph{large} Cliff's $\delta \in [+0.541, +0.599]$, all $p \le 3.23 \times 10^{-5}$), followed closely by \texttt{Prefix-Recall} (AUROC $0.720$--$0.787$, all $p \le 7.06 \times 10^{-4}$). This confirms that combining contrastive log-probability probing (\texttt{AST-Delta-MinK}) with output-peakedness probing (\texttt{CDD}) offers complementary, architecture-agnostic auditing power.
+    \item \textbf{Standard Likelihood Probes Fail on Three of Four Models:} Without a complexity gap to exploit, vanilla Perplexity and Min-K\% fail to achieve statistical significance ($p > 0.05$) on Llama (PPL $0.593, p=0.153$; Min-K\% $0.496, p=0.958$), Qwen (PPL $0.622, p=0.060$; Min-K\% $0.584, p=0.196$), and Mistral (PPL $0.574, p=0.258$; Min-K\% $0.545, p=0.491$). Only gpt-oss-20b shows a strong raw-perplexity separation ($0.893, p=1.56 \times 10^{-9}$).
+    \item \textbf{AST-Delta-MinK Recovers Detection Across Every Model:} Subtracting the renamed AST twin restores statistically significant leakage detection on \emph{all four} models. Compared to raw Perplexity, AST-Delta-MinK raises AUROC by $+0.134$ on Llama ($0.593 \to 0.727$, $\delta=+0.454$, medium effect), $+0.129$ in unrounded AUROC on Qwen ($0.622 \to 0.752$, $\delta=+0.504$, large effect), and $+0.131$ on Mistral ($0.574 \to 0.705$, $\delta=+0.410$, medium effect), while remaining statistically significant on gpt-oss-20b ($0.650, p=0.021$). Our secondary contrastive probe, AST Log-Likelihood Ratio, follows the same pattern (Llama $0.718^*$, Qwen $0.734^*$, Mistral $0.661^*$).
+    \item \textbf{Sampling-Based Probes Provide Strong Complementary Power:} Across all four models, CDD achieves the highest overall consistency (AUROC $0.770$--$0.799$, \emph{large} Cliff's $\delta \in [+0.541, +0.599]$, all $p \le 3.23 \times 10^{-5}$), closely followed by Prefix-Recall (AUROC $0.720$--$0.787$, all $p \le 7.06 \times 10^{-4}$). Pairing fast two-pass contrastive scoring (AST-Delta-MinK) with output-peakedness probing (CDD) thus yields reliable, architecture-agnostic detection.
 \end{itemize}
 
-\subsection{RQ3: Downstream \texttt{QuixBugs} Functional \texttt{Pass@1} Impact}
+\subsection{RQ3: Downstream QuixBugs Functional \texttt{Pass@1} Impact}
 
-Table~\ref{tab:pass1} details the 320 subprocess-isolated program repair evaluations across all 40 \texttt{QuixBugs} tasks under original ($x$) versus complexity-matched perturbed ($\tilde{x}$) prompts.
+Table~\ref{tab:pass1} reports the 320 sandboxed program-repair evaluations across all 40 QuixBugs problems under original ($x$) versus renamed ($\tilde{x}$) prompts.
 
 \begin{table}[t]
 \centering
-\caption{Stage~B \texttt{QuixBugs} Functional \texttt{Pass@1} ($N=40$ Tasks) and Paired Exact McNemar Significance Test}
+\caption{Stage~B QuixBugs Functional \texttt{Pass@1} ($N=40$ Tasks) and Paired Exact McNemar Significance Test}
 \label{tab:pass1}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -432,24 +479,26 @@ Model & Orig (\%) & Pert (\%) & Drop (pp) & Both+ & Orig+ & Pert+ & McNemar $p$ 
 }
 \end{table}
 
-Despite statistically significant confidential exposure on \texttt{QuixBugs} across all four models (RQ2), renaming $\sim$25\% of user-defined variable identifiers causes \textbf{zero statistically significant \texttt{Pass@1} degradation} on any model (all paired exact McNemar $p \ge 0.125$). On \texttt{gpt-oss-20b}, zero tasks regressed (\texttt{Orig+}=0) while four additional bugs were repaired (\texttt{Pert+}=4, $80.0\% \to 90.0\%$); \texttt{qwen} remained invariant at $72.5\%$, and \texttt{llama} and \texttt{mistral} gained $+5.0$\,pp and $+7.5$\,pp respectively. Inspecting perturbed diffs explains this counter-intuitive uplift: classic \texttt{QuixBugs} algorithms heavily use terse single-letter identifiers (\texttt{n}, \texttt{i}, \texttt{a}, \texttt{b}), and mapping them to descriptive synonyms (\texttt{limit\_n}, \texttt{iter\_i}, \texttt{lhs\_val}, \texttt{rhs\_val}) improves semantic legibility for instruction-tuned models. This finding strongly corroborates Yang et al.~\cite{yang2026contamination}: surface identifier familiarity does not imply brittle memorization collapse on short canonical algorithms, where modern instruction-tuned models rely primarily on algorithmic and structural reasoning.
+Even though RQ2 confirmed statistically significant exposure to QuixBugs across all four models, renaming roughly 25\% of user-defined variable identifiers causes \textbf{no statistically significant \texttt{Pass@1} drop} on any model (all paired exact McNemar $p \ge 0.125$). On gpt-oss-20b, not a single task broke under renaming (\texttt{Orig+}=0), while four additional bugs were fixed (\texttt{Pert+}=4, raising accuracy from $80.0\%$ to $90.0\%$). Qwen stayed completely unchanged at $72.5\%$, while Llama and Mistral gained $+5.0$ and $+7.5$ percentage points, respectively.
+
+Inspecting the perturbed code diffs clarifies this surprising improvement. Classic QuixBugs functions rely heavily on terse single-letter variables such as \texttt{n}, \texttt{i}, \texttt{a}, and \texttt{b}. Replacing them with meaningful synonyms (\texttt{limit\_n}, \texttt{iter\_i}, \texttt{lhs\_val}, \texttt{rhs\_val}) makes the buggy code easier for instruction-tuned models to read and reason about. This observation reinforces Yang et al.~\cite{yang2026contamination}: familiarity with surface variable names does not automatically imply fragile memorization on short, well-known algorithms, where modern code models rely primarily on structural and algorithmic reasoning.
 
 \section{Discussion, Threats to Validity, and Future Work}
 \label{sec:discussion}
 
-\textbf{Practical Implications for SE Auditing.} Our Stage~A vs.\ Stage~B divergence demonstrates why evaluating black-box contamination detectors solely on heterogeneous static corpora can mislead practitioners. On \texttt{AutoDetectLeak-Bench}, complexity and length disparities inflate raw \texttt{Perplexity}; on complexity-matched benchmarks (\texttt{QuixBugs} vs.\ \texttt{BigCodeBench-Hard}), raw \texttt{Perplexity} fails on 75\% of audited LLMs, whereas complexity-calibrated \texttt{AST-Delta-MinK} and sampling-based \texttt{CDD} remain consistently significant. We recommend a two-signal audit protocol pairing fast two-pass \texttt{AST-Delta-MinK} with sampling-based \texttt{CDD}.
+\textbf{Practical Guidance for SE Auditing.}
+Our contrasting findings between Stage~A and Stage~B highlight a major pitfall in contamination research: judging black-box detectors solely on heterogeneous static corpora can be misleading. On AutoDetectLeak-Bench, large differences in snippet length and cyclomatic complexity artificially boost raw Perplexity. When those structural shortcuts disappear on complexity-matched benchmarks (QuixBugs versus BigCodeBench-Hard), raw Perplexity fails on 75\% of the audited models, whereas complexity-calibrated AST-Delta-MinK and sampling-based CDD stay reliably significant. For practitioners auditing closed-corpus models, we recommend a two-signal workflow that pairs fast, two-pass AST-Delta-MinK with generation-based CDD.
 
 \textbf{Threats to Validity.}
-\emph{Internal validity:} Stage~A executed \texttt{StarCoder-7B} with \texttt{include\_sampling\_probes=False} due to Colab GPU time budgets, deferring \texttt{Prefix-Recall} and \texttt{CDD} evaluation to Stage~B; additionally, 4-bit NF4 and MXFP4 quantization may slightly perturb tail log-probabilities compared to FP16 weights.
-\emph{External validity:} Although \texttt{ASTPerturbationService} supports Python, Java, and C/C++, our Colab GPU experiments focused on Python benchmarks, and the 25 ingested \texttt{SWE-bench-Live} post-2025 samples were persisted in \texttt{data\_store/} but not yet probed in Notebook~\texttt{03}.
-\emph{Construct validity:} Our natural-synonym dictionary slightly improved identifier readability on terse \texttt{QuixBugs} variables; evaluating opaque alpha-renaming (\texttt{v\_1}, \texttt{v\_2}) alongside natural synonyms is an important ablation for future work.
+Regarding \emph{internal validity}, Stage~A evaluated StarCoder-7B without sampling-based probes due to cloud GPU runtime limits, leaving Prefix-Recall and CDD for Stage~B. In addition, 4-bit NF4 and MXFP4 quantization can introduce minor shifts in low-probability token tails compared to full-precision weights. Regarding \emph{external validity}, although our perturbation engine supports Python, Java, and C/C++, our empirical GPU runs focused on Python benchmarks, and the 25 ingested post-2025 SWE-bench-Live patches have not yet been probed. Regarding \emph{construct validity}, replacing terse single-letter QuixBugs variables with natural synonyms improved readability for instruction-tuned models; pairing natural synonyms with opaque alpha-renaming (such as \texttt{v\_1}, \texttt{v\_2}) is needed to isolate pure memorization sensitivity.
 
-\textbf{Roadmap to Scientific Publication.} Beyond fulfilling the DT1052 project deliverable, this work forms the direct empirical foundation for a venue submission (e.g., ICSE NLBSE or MSR) by: (i)~probing the persisted \texttt{SWE-bench-Live} (2025+) and \texttt{HumanEval} cohorts, (ii)~completing the Stage~A \texttt{CDD}/\texttt{Prefix-Recall} ablation on \texttt{StarCoder-7B}, and (iii)~comparing natural-synonym versus opaque identifier perturbations across Python, Java, and C++.
+\textbf{Future Work.}
+Three natural extensions follow directly from these results: (i)~expanding Stage~B black-box auditing to the ingested SWE-bench-Live (2025+) and HumanEval cohorts, (ii)~completing the full Stage~A Prefix-Recall and CDD ablation on StarCoder-7B, and (iii)~comparing natural-synonym versus opaque identifier renaming across Python, Java, and C++ benchmarks.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented \textbf{LeakProbe} (\texttt{ml4se-leakprobe}), a modular, Colab-ready Python framework addressing DT1052 Project~6 on data leakage in SE LLMs. LeakProbe satisfies the Section~2 dual persistence constraint via an abstract \texttt{LeakageRepository} supporting one-line switching between deep-copied in-memory storage and crash-safe atomic JSONL/CSV file storage with zero business-logic changes. Through real Colab GPU experiments across \texttt{StarCoder-7B}, \texttt{Llama-3.1-8B}, \texttt{openai/gpt-oss-20b} (native MXFP4 in 13.77\,GB VRAM), \texttt{Qwen2.5-Coder-7B}, and \texttt{Mistral-7B}, we demonstrated that: (1)~\texttt{AST-Delta-MinK} eliminates McCabe complexity confounding ($\rho_s = -0.022$ vs.\ $+0.396$ for \texttt{PPL}); (2)~on complexity-matched \texttt{QuixBugs} vs.\ \texttt{BigCodeBench-Hard}, \texttt{AST-Delta-MinK} and \texttt{CDD} expose statistically significant confidential leakage across \emph{all four} Project~6 LLMs where vanilla \texttt{PPL} and \texttt{Min-K\%} fail on three of four; and (3)~identifier familiarity does not cause statistically significant \texttt{Pass@1} collapse on \texttt{QuixBugs} repair (all McNemar $p \ge 0.125$).
+We introduced \textbf{LeakProbe}, a modular, Colab-ready Python framework for complexity-calibrated black-box data leakage detection in code LLMs. LeakProbe decouples all experimental logic from storage through an abstract repository layer, enabling single-line switching between deep-copied in-memory storage and crash-safe atomic JSONL/CSV files with zero changes to business logic. Across GPU experiments spanning StarCoder-7B, Llama-3.1-8B-Instruct, openai/gpt-oss-20b (running natively in MXFP4 using 13.77\,GB VRAM), Qwen2.5-Coder-7B-Instruct, and Mistral-7B-Instruct-v0.3, we established three main findings: (1)~AST-Delta-MinK removes McCabe complexity confounding ($\rho_s = -0.022$ versus $+0.396$ for vanilla Perplexity); (2)~on complexity-matched QuixBugs versus BigCodeBench-Hard, AST-Delta-MinK and CDD detect statistically significant contamination across \emph{all four} evaluated models where vanilla Perplexity and Min-K\% fail on three of four; and (3)~surface variable familiarity does not induce statistically significant \texttt{Pass@1} degradation on QuixBugs program repair (all McNemar $p \ge 0.125$).
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

@@ -207,7 +207,7 @@ def plot_multi_model_audit_summary(
         ax_left.axhline(0.5, color="gray", linestyle="--", linewidth=1.1, label="No Leakage Signal (0.50)")
         ax_left.set_ylim(0.0, 1.08)
         ax_left.set_ylabel("AUROC (Pre-Cutoff vs. Clean Control)")
-        ax_left.set_title("Confidential Leakage Signal Across Project 6 LLMs", fontweight="bold")
+        ax_left.set_title("Confidential Leakage Signal Across Evaluated LLMs", fontweight="bold")
         for bar, exp in zip(bars, exposures):
             sig_star = "*" if exp.significant_at_005 else ""
             ax_left.text(
