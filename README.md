@@ -4,7 +4,7 @@
 **Institution:** University of L'Aquila (Dr. Phuong Nguyen)  
 **Assigned Topic:** **Project 6 — Data leakage in LLMs for software engineering tasks**  
 **Technical Report / Paper:** [`LeakProbe report.pdf`](report/LeakProbe%20report.pdf) *(LaTeX source in [`report/main.tex`](report/main.tex))*  
-**Project Presentation:** [`LeakProbe_Project_Presentation.pptx`](LeakProbe_Project_Presentation.pptx)  
+**Project Presentations:** [`LeakProbe_Summary_Presentation.pptx`](LeakProbe_Summary_Presentation.pptx) *(26-slide extended defense deck with lecturer notes)* | [`LeakProbe_Project_Presentation.pptx`](LeakProbe_Project_Presentation.pptx) *(21-slide compact deck)*  
 **Working Group:**
 
 - **Guido Maria Di Fiore** — Domain Model, Dual Persistence Architecture (`memory` & `file`), Benchmark Ingestion, Notebook `01`
@@ -48,6 +48,7 @@ Per Section 2 (*Common requirements*) of `ML4SE_Projects_2026.pdf`, data is mana
 
 ```text
 Project/ml4se-leakprobe/
+├── LeakProbe_Summary_Presentation.pptx # 26-slide extended defense presentation with lecturer notes
 ├── LeakProbe_Project_Presentation.pptx # 21-slide team project showcase presentation
 ├── pyproject.toml
 ├── requirements.txt
